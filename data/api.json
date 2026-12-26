@@ -1,0 +1,1521 @@
+{
+  "fields": {
+    "resources": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "max"
+    ],
+    "animations": [
+      "id",
+      "file",
+      "columns",
+      "rows",
+      "frames",
+      "fps",
+      "size"
+    ],
+    "statuses": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "positive",
+      "duration",
+      "max_stacks",
+      "turn_damage",
+      "turn_heal",
+      "turn_mana",
+      "outgoing",
+      "incoming",
+      "quality"
+    ],
+    "状态变更 status": [
+      "id",
+      "target",
+      "stacks",
+      "remove"
+    ],
+    "战斗回调结果": [
+      "status",
+      "memory",
+      "heal",
+      "mana",
+      "armor",
+      "attack",
+      "cast",
+      "cooldown",
+      "wish",
+      "wish_power",
+      "wish_bonus",
+      "curse",
+      "curse_layers",
+      "accelerate",
+      "trigger_curses",
+      "resources",
+      "burst",
+      "burst_damage",
+      "choices",
+      "prompt",
+      "auto",
+      "vfx",
+      "vfx_target",
+      "sound"
+    ],
+    "战斗 choices": [
+      "title",
+      "description",
+      "effect",
+      "art",
+      "frame"
+    ],
+    "companions": [
+      "id",
+      "name",
+      "description",
+      "portrait",
+      "assist",
+      "min_bond",
+      "every",
+      "power",
+      "heal",
+      "mana",
+      "armor"
+    ],
+    "effect.companion": [
+      "id",
+      "action",
+      "bond",
+      "deploy"
+    ],
+    "duels": [
+      "id",
+      "name",
+      "intro",
+      "power",
+      "skills",
+      "moves",
+      "tactics",
+      "portrait",
+      "faces_left",
+      "win",
+      "loss",
+      "win_next",
+      "loss_next",
+      "reinforcements",
+      "plan"
+    ],
+    "modes": [
+      "id",
+      "title",
+      "description",
+      "art_file",
+      "opening",
+      "finale",
+      "finale_turn",
+      "enemy_bonus",
+      "reward_bonus_percent",
+      "start"
+    ],
+    "tactics": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "quality",
+      "damage_bonus",
+      "guard",
+      "health_below",
+      "turn_heal",
+      "turn_mana",
+      "every",
+      "opening_cooldown",
+      "hooks"
+    ],
+    "moves": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "power",
+      "mana",
+      "cooldown",
+      "quality",
+      "ready",
+      "uses",
+      "accurate",
+      "heal_on_hit",
+      "mana_on_hit",
+      "low_health_bonus",
+      "on_hit",
+      "hooks"
+    ],
+    "trainings": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "sessions",
+      "energy_cost",
+      "experience",
+      "attribute",
+      "attribute_gain",
+      "skill",
+      "quality",
+      "type",
+      "reward"
+    ],
+    "crafts": [
+      "id",
+      "name",
+      "action",
+      "description",
+      "art",
+      "first_turn",
+      "energy_cost",
+      "experience",
+      "reward",
+      "mode",
+      "ingredients",
+      "requires",
+      "money_cost"
+    ],
+    "用料与交付": [
+      "item",
+      "item_id",
+      "count"
+    ],
+    "items": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "quality",
+      "use",
+      "battle",
+      "material",
+      "shop_price",
+      "shop_first_turn",
+      "shop_mode",
+      "sell_price",
+      "shop_last_turn",
+      "shop_every",
+      "shop_requires",
+      "on_use"
+    ],
+    "items.use": [
+      "energy",
+      "mood",
+      "trust",
+      "experience",
+      "money",
+      "message"
+    ],
+    "items.battle": [
+      "health_percent",
+      "mana_percent"
+    ],
+    "finales": [
+      "stage",
+      "description",
+      "entrance",
+      "omen",
+      "mode",
+      "prelude",
+      "endings"
+    ],
+    "finales.endings": [
+      "when",
+      "victory",
+      "epilogue"
+    ],
+    "main.lua": [
+      "hooks",
+      "encounters",
+      "heroes",
+      "difficulties",
+      "techniques",
+      "portraits",
+      "stage_opponents",
+      "modes",
+      "moves",
+      "trainings",
+      "crafts",
+      "items",
+      "finales",
+      "duels",
+      "tactics",
+      "quests",
+      "companions",
+      "statuses",
+      "battle_hooks",
+      "resources",
+      "animations",
+      "sects",
+      "settings"
+    ],
+    "encounters": [
+      "id",
+      "title",
+      "description",
+      "art",
+      "first_turn",
+      "last_turn",
+      "every",
+      "when",
+      "choices",
+      "trigger",
+      "once",
+      "mode",
+      "dialogue",
+      "chance",
+      "weight",
+      "cooldown",
+      "max_times",
+      "quality"
+    ],
+    "encounters.dialogue": [
+      "speaker",
+      "text",
+      "portrait",
+      "hero"
+    ],
+    "encounters.choices": [
+      "title",
+      "description",
+      "art",
+      "effect",
+      "duel",
+      "deliver",
+      "when",
+      "locked",
+      "cost",
+      "next",
+      "quality",
+      "preview"
+    ],
+    "choice.cost": [
+      "money",
+      "energy"
+    ],
+    "heroes": [
+      "id",
+      "name",
+      "template",
+      "attributes",
+      "portrait",
+      "faces_left",
+      "starting_skills",
+      "starting_moves",
+      "starting_tactics",
+      "mode",
+      "start"
+    ],
+    "difficulties": [
+      "id",
+      "title",
+      "description",
+      "base_level",
+      "enemy_bonus",
+      "reward_bonus_percent"
+    ],
+    "techniques": [
+      "name",
+      "replace_with",
+      "damage_percent",
+      "mana_percent",
+      "cooldown_delta",
+      "replace_move",
+      "mode",
+      "requires"
+    ],
+    "portraits": [
+      "target",
+      "file",
+      "faces_left",
+      "mode"
+    ],
+    "stage_opponents": [
+      "id",
+      "stage",
+      "name",
+      "power",
+      "skills",
+      "moves",
+      "tactics",
+      "portrait",
+      "faces_left",
+      "mode",
+      "requires",
+      "plan"
+    ],
+    "周目效果 effect": [
+      "money",
+      "energy",
+      "mood",
+      "trust",
+      "skill",
+      "message",
+      "item",
+      "item_count",
+      "flags",
+      "move",
+      "training",
+      "item_id",
+      "skill_choices",
+      "move_choices",
+      "items",
+      "experience",
+      "attributes",
+      "tactic",
+      "skill_slots",
+      "extra_event",
+      "upgrade_events",
+      "story",
+      "quest",
+      "companion",
+      "sect"
+    ],
+    "quests": [
+      "id",
+      "title",
+      "description",
+      "target",
+      "steps",
+      "deadline",
+      "duration",
+      "visit"
+    ],
+    "quests.visit": [
+      "title",
+      "story",
+      "art",
+      "when",
+      "locked"
+    ],
+    "effect.quest": [
+      "id",
+      "action",
+      "amount"
+    ],
+    "sects": [
+      "id",
+      "name",
+      "description",
+      "art",
+      "group",
+      "scripted",
+      "ranks"
+    ],
+    "sects.ranks": [
+      "name",
+      "reputation",
+      "level",
+      "requires",
+      "hint",
+      "reward"
+    ],
+    "sects.ranks 首个身份": [
+      "name"
+    ],
+    "effect.sect": [
+      "id",
+      "action",
+      "reputation"
+    ],
+    "settings": [
+      "id",
+      "name",
+      "description",
+      "choices",
+      "default"
+    ],
+    "hooks": [
+      "journey_start",
+      "round_start",
+      "action_finished",
+      "battle_started",
+      "battle_finished",
+      "reward_claimed",
+      "training_session",
+      "training_finished",
+      "item_used",
+      "item_bought",
+      "item_sold",
+      "craft_finished",
+      "encounter_finished",
+      "promoted",
+      "companion_assisted"
+    ],
+    "battle_hooks": [
+      "start",
+      "turn_start",
+      "turn_end",
+      "enemy_turn_start",
+      "enemy_turn_end",
+      "hit",
+      "hurt",
+      "dodge",
+      "miss",
+      "cast",
+      "enemy_cast",
+      "reinforcement",
+      "critical",
+      "kill",
+      "status_gain",
+      "enemy_status_gain",
+      "wish_resolved",
+      "curse_resolved",
+      "after_cast"
+    ],
+    "hero.attributes": [
+      "strength",
+      "physique",
+      "speed",
+      "comprehension",
+      "concentrate",
+      "charm"
+    ]
+  },
+  "caps": {
+    "sects": 4,
+    "statuses": 8,
+    "resources": 8,
+    "animations": 8,
+    "companions": 8,
+    "quests": 12,
+    "tactics": 8,
+    "modes": 4,
+    "moves": 8,
+    "trainings": 8,
+    "crafts": 6,
+    "items": 8,
+    "finales": 3,
+    "duels": 4,
+    "encounters": 16,
+    "heroes": 6,
+    "difficulties": 8,
+    "techniques": 12,
+    "portraits": 8,
+    "stage_opponents": 8,
+    "settings": 8
+  },
+  "types": {
+    "resources": {
+      "name": "必填文本 ≤16",
+      "description": "必填文本 ≤160",
+      "max": "整数 1–99，省略时 10",
+      "art": "文本 ≤80",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "animations": {
+      "columns": "整数 1–16，省略时 1",
+      "rows": "整数 1–16，省略时 1",
+      "file": "必填文本 ≤64",
+      "fps": "整数 6–60，省略时 30",
+      "size": "整数 8–220，省略时 80",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "frames": "整数 1 至 min(64, columns × rows)，省略时取上限。图集须为可整分的 PNG"
+    },
+    "statuses": {
+      "name": "必填文本 ≤16",
+      "description": "必填文本 ≤160",
+      "art": "文本 ≤80",
+      "positive": "布尔值，省略时 false",
+      "duration": "整数 1–20，省略时 2",
+      "max_stacks": "整数 1–10，省略时 1",
+      "turn_damage": "整数 0–10，省略时 0",
+      "turn_heal": "整数 0–10，省略时 0",
+      "turn_mana": "整数 0–15，省略时 0",
+      "outgoing": "整数 -50–50，省略时 0",
+      "incoming": "整数 -50–50，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说"
+    },
+    "状态变更 status": {
+      "target": "self 或 enemy，默认 enemy",
+      "remove": "填 true 时清除全部层数，不可再填 stacks",
+      "stacks": "整数 1–10，省略时 1",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "战斗回调结果": {
+      "heal": "整数 0–20，省略时 0",
+      "mana": "整数 0–25，省略时 0",
+      "armor": "整数 0–20，省略时 0",
+      "attack": "整数 0–400，省略时 0",
+      "cast": "文本 ≤32",
+      "cooldown": "整数 -8–8，省略时 0",
+      "wish": "choose、random、heal、fixed、attack、guard 之一",
+      "wish_power": "整数 -10–10，省略时 0",
+      "wish_bonus": "整数 0–10，省略时 0",
+      "curse": "random、duoyuan、jieming、chenghuo、xiansheng、bojia 之一",
+      "curse_layers": "整数 1–5，省略时 1",
+      "accelerate": "整数 0–4，省略时 0",
+      "trigger_curses": "布尔值，省略时 false",
+      "burst": "文本 ≤64",
+      "burst_damage": "整数 1–100，省略时 25",
+      "prompt": "文本 ≤20",
+      "vfx": "文本 ≤64",
+      "sound": "文本 ≤64",
+      "vfx_target": "self 或 enemy，默认 enemy",
+      "status": "状态变更表，引用本包 statuses.id",
+      "memory": "本场标记表，一次最多 8 个，整数 −1000 至 1000，0 清除",
+      "resources": "本包资源 ID 到变化量的表，正数增加、负数消耗、0 清空",
+      "choices": "战斗选项数组，2–4 项，不可嵌套",
+      "auto": "自动选项序号从 1 开始，0 随机，默认 1，仅配合 choices"
+    },
+    "战斗 choices": {
+      "title": "必填文本 ≤16",
+      "description": "必填文本 ≤96",
+      "art": "文本 ≤70",
+      "frame": "jade、violet、azure、amber 之一，留空按位置分色",
+      "effect": "必填战斗结果表，不可再放 choices"
+    },
+    "companions": {
+      "name": "必填文本 ≤10",
+      "description": "必填文本 ≤72",
+      "portrait": "必填文本 ≤96",
+      "assist": "必填文本 ≤10",
+      "min_bond": "整数 0–100，省略时 0",
+      "every": "整数 1–20，省略时 3",
+      "power": "整数 0–150，省略时 0",
+      "heal": "整数 0–20，省略时 0",
+      "mana": "整数 0–25，省略时 0",
+      "armor": "整数 0–20，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "effect.companion": {
+      "action": "meet、bond、recruit、dismiss、deploy、rest 之一",
+      "bond": "整数 -100–100，省略时 0",
+      "deploy": "布尔值，省略时 false",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "duels": {
+      "intro": "文本 ≤240",
+      "power": "整数 0–8000，省略时 600",
+      "win_next": "文本 ≤64",
+      "loss_next": "文本 ≤64",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "name": "必填角色姓名，至少两个字，长度 ≤20",
+      "skills": "原版招式名称列表，与 moves 合计最多 4 项",
+      "moves": "本包招式 ID 列表，与 skills 合计最多 4 项",
+      "tactics": "本包计略 ID 列表，最多 4 项",
+      "portrait": "已登记的立绘文件名，≤64 字符",
+      "faces_left": "布尔值，仅在提供立绘时填写，图中人物朝左填 true",
+      "plan": "敌方出招函数，返回从 1 起的槽位，0 调息，nil 沿用原策略",
+      "win": "全队战胜后的周目效果表或函数",
+      "loss": "战败后的周目效果表或函数",
+      "reinforcements": "列表，最多 3 个本包其他对决 ID，不能再带援军"
+    },
+    "modes": {
+      "title": "必填文本 ≤20",
+      "description": "必填文本 ≤240",
+      "art_file": "文本 ≤64",
+      "opening": "文本 ≤240",
+      "finale": "文本 ≤64",
+      "finale_turn": "整数 13–120",
+      "enemy_bonus": "整数 0–12，省略时 0",
+      "reward_bonus_percent": "整数 0–100，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "start": "开局时结算的周目效果表"
+    },
+    "tactics": {
+      "name": "必填文本 ≤20",
+      "description": "必填文本 ≤180",
+      "art": "文本 ≤70",
+      "damage_bonus": "整数 0–50，省略时 0",
+      "guard": "整数 0–30，省略时 0",
+      "health_below": "整数 1–100，省略时 100",
+      "turn_heal": "整数 0–10，省略时 0",
+      "turn_mana": "整数 0–15，省略时 0",
+      "every": "整数 1–20，仅配合 turn_heal 或 turn_mana",
+      "opening_cooldown": "整数 0–4，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "hooks": "战斗事件表，需实际装配且效果仍有效"
+    },
+    "moves": {
+      "name": "必填文本 ≤24",
+      "description": "必填文本 ≤240",
+      "art": "文本 ≤70",
+      "power": "整数 10–400，省略时 100",
+      "mana": "整数 0–800，省略时 75",
+      "cooldown": "整数 0–8，省略时 2",
+      "ready": "布尔值，省略时 false",
+      "accurate": "布尔值，省略时 false",
+      "uses": "整数 1–20，省略表示不限次数，不能填 0",
+      "heal_on_hit": "整数 0–30，省略时 0",
+      "mana_on_hit": "整数 0–30，省略时 0",
+      "low_health_bonus": "整数 0–100，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "on_hit": "状态变更表，引用本包 statuses.id",
+      "hooks": "仅可用 cast、hit、miss、critical、after_cast、kill"
+    },
+    "trainings": {
+      "attribute": "文本 ≤24",
+      "type": "文本 ≤16",
+      "name": "必填文本 ≤24",
+      "description": "必填文本 ≤240",
+      "art": "文本 ≤70",
+      "sessions": "整数 1–5，省略时 3",
+      "energy_cost": "整数 1–50，省略时 25",
+      "experience": "整数 0–500，省略时 25",
+      "attribute_gain": "整数 0–5，省略时 1",
+      "skill": "文本 ≤60",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "reward": "周目效果表或返回该表的函数"
+    },
+    "crafts": {
+      "name": "必填文本 ≤20",
+      "action": "必填文本 ≤20",
+      "description": "必填文本 ≤96",
+      "art": "文本 ≤70",
+      "first_turn": "整数 1–100000，省略时 7",
+      "energy_cost": "整数 1–50，省略时 20",
+      "experience": "整数 1–500，省略时 100",
+      "mode": "文本 ≤64",
+      "money_cost": "整数 0–10000，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "reward": "周目效果表或返回该表的函数",
+      "requires": "标记条件表，要求指定标记全部相等",
+      "ingredients": "材料数组，最多 4 种，见用料与交付"
+    },
+    "用料与交付": {
+      "item": "文本 ≤60",
+      "item_id": "文本 ≤64",
+      "count": "整数 1–20，省略时 1"
+    },
+    "items": {
+      "shop_first_turn": "整数 1–100000，省略时 1",
+      "shop_price": "整数 0–100000，省略时 0",
+      "material": "布尔值，省略时 false",
+      "name": "必填文本 ≤24",
+      "description": "必填文本 ≤240",
+      "art": "文本 ≤70",
+      "shop_every": "整数 1–100000，省略时 1",
+      "shop_mode": "文本 ≤64",
+      "sell_price": "整数 0–10000，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "use": "背包使用效果表，见 items.use",
+      "battle": "战斗回复表，至少一项非零，见 items.battle",
+      "shop_last_turn": "大于等于 shop_first_turn，不超过 100000",
+      "shop_requires": "上架所需标记表，需正数 shop_price",
+      "on_use": "使用后执行的周目效果表或函数，纯材料不可填"
+    },
+    "items.use": {
+      "energy": "整数 0–20，省略时 0",
+      "mood": "整数 0–20，省略时 0",
+      "trust": "整数 0–20，省略时 0",
+      "experience": "整数 0–500，省略时 0",
+      "money": "整数 0–1000，省略时 0",
+      "message": "文本 ≤180"
+    },
+    "items.battle": {
+      "health_percent": "整数 0–100，省略时 0",
+      "mana_percent": "整数 0–100，省略时 0"
+    },
+    "finales": {
+      "prelude": "文本 ≤480",
+      "stage": "必填文本 ≤64",
+      "description": "文本 ≤240",
+      "entrance": "文本 ≤480",
+      "omen": "文本 ≤480",
+      "mode": "文本 ≤64",
+      "endings": "最多 4 个结局，按顺序匹配，无条件项放最后"
+    },
+    "finales.endings": {
+      "victory": "文本 ≤480",
+      "epilogue": "文本 ≤480",
+      "when": "函数，必须返回 true 或 false"
+    },
+    "main.lua": {
+      "hooks": "周目回调 · 事件名到效果的映射表",
+      "encounters": "奇遇、剧情与选项 · 条目数组，最多 16 项",
+      "heroes": "新增可选侠客 · 条目数组，最多 6 项",
+      "difficulties": "新难度 · 条目数组，最多 8 项",
+      "techniques": "修改或替换原版招式 · 条目数组，最多 12 项",
+      "portraits": "原版角色换图 · 条目数组，最多 8 项",
+      "stage_opponents": "原版对决追加对手 · 条目数组，最多 8 项",
+      "modes": "新周目模式 · 条目数组，最多 4 项",
+      "moves": "自创招式 · 条目数组，最多 8 项",
+      "trainings": "修炼项目 · 条目数组，最多 8 项",
+      "crafts": "技艺与配方 · 条目数组，最多 6 项",
+      "items": "道具与商品 · 条目数组，最多 8 项",
+      "finales": "原版终局改写 · 条目数组，最多 3 项",
+      "duels": "独立对决 · 条目数组，最多 4 项",
+      "tactics": "计略 · 条目数组，最多 8 项",
+      "quests": "任务与目标页 · 条目数组，最多 12 项",
+      "companions": "同行伙伴 · 条目数组，最多 8 项",
+      "statuses": "战斗状态 · 条目数组，最多 8 项",
+      "battle_hooks": "全局战斗回调 · 事件名到效果的映射表",
+      "resources": "战斗资源 · 条目数组，最多 8 项",
+      "animations": "战斗图集 · 条目数组，最多 8 项",
+      "sects": "自建门派 · 条目数组，最多 4 项",
+      "settings": "脚本预设 · 条目数组，最多 8 项"
+    },
+    "encounters": {
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "first_turn": "整数 1–100000，省略时 1",
+      "every": "整数 1–100000，省略时 1",
+      "trigger": "random（默认）、scheduled、manual、linked 之一",
+      "title": "必填文本 ≤40",
+      "art": "文本 ≤70",
+      "mode": "文本 ≤64",
+      "weight": "整数 1–100，省略时 1",
+      "chance": "整数 1–100，省略时 100",
+      "cooldown": "整数 0–100000，省略时 0",
+      "max_times": "整数 1–100000，不需要时省略该字段",
+      "when": "函数，必须返回 true 或 false",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "description": "文本 ≤240 或返回文本的函数，自动事件必填",
+      "last_turn": "整数 first_turn 至 100000，省略时 100000",
+      "choices": "必填选项数组，1–4 项，至少一个无条件免费出口",
+      "once": "布尔值，manual 与不重复的 scheduled 默认一次。linked 不填。true 不可配 cooldown 或 max_times",
+      "dialogue": "最多 8 段对话，按数组顺序播放"
+    },
+    "encounters.dialogue": {
+      "hero": "布尔值，省略时 false",
+      "portrait": "文本 ≤70",
+      "speaker": "文本 ≤24",
+      "text": "必填文本 ≤240，或返回文本的函数"
+    },
+    "encounters.choices": {
+      "preview": "仅固定的 effect 表可设 true，函数不支持预览",
+      "duel": "本包对决 ID，不能同写 effect、next、cost、deliver",
+      "next": "指向 trigger 为 linked 的剧情 ID，禁止循环",
+      "title": "必填文本 ≤28",
+      "description": "文本 ≤220 或返回文本的函数",
+      "art": "文本 ≤70",
+      "locked": "文本 ≤60",
+      "effect": "周目效果表或返回该表的函数",
+      "when": "函数，必须返回 true 或 false",
+      "quality": "整数 0–4，默认 0，依次为普通、不寻常、稀有、史诗、传说",
+      "deliver": "材料数组，最多 4 种，不可与 duel 同时填写",
+      "cost": "费用表，填写 money 或 energy，不可与 duel 同用"
+    },
+    "choice.cost": {
+      "money": "整数 1–10000，不需要时省略该字段",
+      "energy": "整数 1–999，不需要时省略该字段"
+    },
+    "heroes": {
+      "template": "必填文本 ≤40",
+      "mode": "文本 ≤64",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "name": "必填角色姓名，至少两个字，长度 ≤20",
+      "portrait": "已登记的立绘文件名，≤64 字符",
+      "faces_left": "布尔值，仅在提供立绘时填写，图中人物朝左填 true",
+      "start": "开局时结算的周目效果表",
+      "attributes": "六维调整表，见 hero.attributes",
+      "starting_skills": "原版招式名称列表，与 starting_moves 合计最多 4 招",
+      "starting_moves": "本包招式 ID 列表，与 starting_skills 合计最多 4 招",
+      "starting_tactics": "本包计略 ID 列表，最多 4 项"
+    },
+    "difficulties": {
+      "title": "必填文本 ≤26",
+      "description": "必填文本 ≤240",
+      "base_level": "整数 -1–2，省略时 0",
+      "enemy_bonus": "整数 0–12，省略时 0",
+      "reward_bonus_percent": "整数 0–100，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "techniques": {
+      "name": "必填文本 ≤60",
+      "replace_with": "文本 ≤60",
+      "damage_percent": "整数 -50–100，省略时 0",
+      "mana_percent": "整数 -50–100，省略时 0",
+      "cooldown_delta": "整数 -2–4，省略时 0",
+      "replace_move": "文本 ≤64",
+      "mode": "文本 ≤64",
+      "requires": "标记条件表，要求指定标记全部相等"
+    },
+    "portraits": {
+      "target": "必填文本 ≤64",
+      "mode": "文本 ≤64",
+      "faces_left": "布尔值，仅在提供立绘时填写，图中人物朝左填 true",
+      "file": "必填，已登记的立绘文件名，≤64 字符"
+    },
+    "stage_opponents": {
+      "stage": "必填文本 ≤64",
+      "power": "整数 0–8000，省略时 600",
+      "mode": "文本 ≤64",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "name": "必填角色姓名，至少两个字，长度 ≤20",
+      "skills": "原版招式名称列表，与 moves 合计最多 4 项",
+      "moves": "本包招式 ID 列表，与 skills 合计最多 4 项",
+      "tactics": "本包计略 ID 列表，最多 4 项",
+      "portrait": "已登记的立绘文件名，≤64 字符",
+      "faces_left": "布尔值，仅在提供立绘时填写，图中人物朝左填 true",
+      "requires": "标记条件表，要求指定标记全部相等",
+      "plan": "敌方出招函数，返回从 1 起的槽位，0 调息，nil 沿用原策略"
+    },
+    "周目效果 effect": {
+      "item": "文本 ≤60",
+      "item_id": "文本 ≤64",
+      "item_count": "整数 1–20，省略时 1",
+      "money": "整数 -10000–10000，省略时 0",
+      "energy": "整数 -20–20，省略时 0",
+      "mood": "整数 -20–20，省略时 0",
+      "trust": "整数 -20–20，省略时 0",
+      "skill": "文本 ≤60",
+      "message": "文本 ≤180",
+      "move": "文本 ≤64",
+      "training": "文本 ≤64",
+      "experience": "整数 0–500，省略时 0",
+      "tactic": "文本 ≤64",
+      "skill_slots": "整数 1–2，不需要时省略该字段",
+      "extra_event": "布尔值，省略时 false",
+      "upgrade_events": "布尔值，省略时 false",
+      "story": "文本 ≤64",
+      "flags": "本包剧情标记表，每次最多 8 项，整数 −1000 至 1000，0 清除",
+      "skill_choices": "原版武学名数组，选中加入修炼计划，与 move_choices 合计最多 4 项",
+      "move_choices": "本包招式 ID 数组，选中加入修炼计划，与 skill_choices 合计最多 4 项",
+      "items": "最多 4 种道具的数组，不可和 item、item_id 混用",
+      "attributes": "六维增量表，每项为整数 0–5",
+      "quest": "任务操作表，见 effect.quest",
+      "companion": "伙伴操作表，见 effect.companion",
+      "sect": "门派操作表，见 effect.sect"
+    },
+    "quests": {
+      "deadline": "整数 1–100000，不需要时省略该字段",
+      "duration": "整数 1–100000，不需要时省略该字段",
+      "title": "必填文本 ≤16",
+      "description": "必填文本 ≤96",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "target": "整数 1–9999，有 steps 时必须等于步骤数，省略时按步骤数或 1",
+      "steps": "最多 12 步，每步最多 48 字",
+      "visit": "目标页前往按钮，见 quests.visit"
+    },
+    "quests.visit": {
+      "story": "必填文本 ≤64",
+      "title": "必填文本 ≤6",
+      "art": "文本 ≤96",
+      "when": "函数，必须返回 true 或 false",
+      "locked": "设置 when 时必填，最多 32 字，无 when 时不可填"
+    },
+    "effect.quest": {
+      "action": "start、advance、complete、fail 之一",
+      "amount": "整数 1–9999，省略时 1",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "sects": {
+      "group": "文本 ≤64",
+      "name": "必填文本 ≤12",
+      "description": "必填文本 ≤64",
+      "art": "文本 ≤96",
+      "scripted": "布尔值，省略时 false",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "ranks": "身份数组 2–8 项，首项只写 name"
+    },
+    "sects.ranks": {
+      "name": "必填文本 ≤10",
+      "reputation": "整数 0–100000，省略时 0",
+      "level": "整数 0–1000，省略时 0",
+      "requires": "标记条件表，要求指定标记全部相等",
+      "reward": "周目效果表或返回该表的函数",
+      "hint": "设置 requires 时提供提示，最多 40 字"
+    },
+    "sects.ranks 首个身份": {
+      "name": "必填文本 ≤10"
+    },
+    "effect.sect": {
+      "action": "join、leave、contribute、promote 之一",
+      "reputation": "整数 -10000–10000，省略时 0",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+    },
+    "settings": {
+      "name": "必填文本 ≤12",
+      "description": "必填文本 ≤48",
+      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
+      "choices": "2–8 个不同的选项，各最多 10 字",
+      "default": "从 1 开始的选项序号，默认 1"
+    },
+    "hooks": {
+      "journey_start": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "round_start": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "action_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "battle_started": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "battle_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "reward_claimed": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "training_session": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "training_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "item_used": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "item_bought": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "item_sold": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "craft_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "encounter_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "promoted": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
+      "companion_assisted": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数"
+    },
+    "battle_hooks": {
+      "start": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "turn_start": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "turn_end": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "enemy_turn_start": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "enemy_turn_end": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "hit": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "hurt": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "dodge": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "miss": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "cast": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "enemy_cast": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "reinforcement": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "critical": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "kill": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "status_gain": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "enemy_status_gain": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "wish_resolved": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "curse_resolved": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
+      "after_cast": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数"
+    },
+    "hero.attributes": {
+      "strength": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5",
+      "physique": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5",
+      "speed": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5",
+      "comprehension": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5",
+      "concentrate": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5",
+      "charm": "侠客模板增减值 −5 至 5，周目奖励中只可增加 0 至 5"
+    }
+  },
+  "ids": [
+    [
+      "第一年二月教学 · 练习人偶",
+      "PracticeDummyEvent"
+    ],
+    [
+      "第一年三月教学 · 同门新生",
+      "SameSchoolFreshmanEvent"
+    ],
+    [
+      "终局 · 星尽无晓 · 楼玄生",
+      "FinalBossEvent"
+    ],
+    [
+      "终局 · 倒坠天心 · 宗微",
+      "FinalBossEvent2"
+    ],
+    [
+      "终局 · 青月放影 · 温夜白",
+      "FinalBossEvent3"
+    ],
+    [
+      "第2年1月 · 以武会友 · 白鹤学徒",
+      "PhaseStory_03_01"
+    ],
+    [
+      "第2年2月 · 以武会友 · 青阳弟子",
+      "PhaseStory_03_02"
+    ],
+    [
+      "第2年7月 · 以武会友 · 短打鲁成",
+      "PhaseStory_03_14"
+    ],
+    [
+      "第2年10月 · 以武会友 · 余三春",
+      "PhaseStory_03_19"
+    ],
+    [
+      "第2年12月 · 以武会友 · 陆怀山",
+      "PhaseStory_03_Boss"
+    ],
+    [
+      "第2年1月 · 丐帮内斗 · 南舵丐徒",
+      "PhaseStory_04_01"
+    ],
+    [
+      "第2年2月 · 丐帮内斗 · 巡街棍客",
+      "PhaseStory_04_04"
+    ],
+    [
+      "第2年3月 · 丐帮内斗 · 南舵执事",
+      "PhaseStory_04_05"
+    ],
+    [
+      "第2年5月 · 丐帮内斗 · 过江棒客",
+      "PhaseStory_04_09"
+    ],
+    [
+      "第2年8月 · 丐帮内斗 · 守祠长老",
+      "PhaseStory_04_16"
+    ],
+    [
+      "第2年12月 · 丐帮内斗 · 裴守义",
+      "PhaseStory_04_Boss"
+    ],
+    [
+      "第2年2月 · 金刚寺失经 · 驿路匪首",
+      "PhaseStory_12_03"
+    ],
+    [
+      "第2年4月 · 金刚寺失经 · 卖经客",
+      "PhaseStory_12_07"
+    ],
+    [
+      "第2年6月 · 金刚寺失经 · 魔门严迟",
+      "PhaseStory_12_11"
+    ],
+    [
+      "第2年9月 · 金刚寺失经 · 护经剑客",
+      "PhaseStory_12_17"
+    ],
+    [
+      "第2年12月 · 金刚寺失经 · 江定波",
+      "PhaseStory_12_Boss"
+    ],
+    [
+      "第3年2月 · 苗疆蛊乱 · 青巾蛊卒",
+      "PhaseStory_01_03"
+    ],
+    [
+      "第3年4月 · 苗疆蛊乱 · 朱绳蛊卫",
+      "PhaseStory_01_07"
+    ],
+    [
+      "第3年5月 · 苗疆蛊乱 · 石药婆",
+      "PhaseStory_01_09"
+    ],
+    [
+      "第3年6月 · 苗疆蛊乱 · 铁臂蛊人",
+      "PhaseStory_01_12"
+    ],
+    [
+      "第3年9月 · 苗疆蛊乱 · 枯藤蛊偶",
+      "PhaseStory_01_17"
+    ],
+    [
+      "第3年10月 · 苗疆蛊乱 · 黑壳蛊将",
+      "PhaseStory_01_19"
+    ],
+    [
+      "第3年12月 · 苗疆蛊乱 · 乌长生",
+      "PhaseStory_01_Boss"
+    ],
+    [
+      "第3年1月 · 渡口供仙 · 拘丁差",
+      "PhaseStory_11_01"
+    ],
+    [
+      "第3年2月 · 渡口供仙 · 矿魈",
+      "PhaseStory_11_03"
+    ],
+    [
+      "第3年3月 · 渡口供仙 · 假帖刀手",
+      "PhaseStory_11_04"
+    ],
+    [
+      "第3年4月 · 渡口供仙 · 翻舟水贼",
+      "PhaseStory_11_05"
+    ],
+    [
+      "第3年12月 · 渡口供仙 · 霍从安",
+      "PhaseStory_11_Boss"
+    ],
+    [
+      "第3年2月 · 夺忆忘忧 · 掠人牙子",
+      "PhaseStory_14_04"
+    ],
+    [
+      "第3年4月 · 夺忆忘忧 · 忘亲武师",
+      "PhaseStory_14_07"
+    ],
+    [
+      "第3年7月 · 夺忆忘忧 · 夺忆庙徒",
+      "PhaseStory_14_13"
+    ],
+    [
+      "第3年9月 · 夺忆忘忧 · 谷长青",
+      "PhaseStory_14_17"
+    ],
+    [
+      "第3年12月 · 夺忆忘忧 · 闻故生",
+      "PhaseStory_14_Boss"
+    ],
+    [
+      "第4年1月 · 邪经试药 · 提箱药徒",
+      "PhaseStory_06_01"
+    ],
+    [
+      "第4年2月 · 邪经试药 · 夜诊邪医",
+      "PhaseStory_06_02"
+    ],
+    [
+      "第4年3月 · 邪经试药 · 药徒容七",
+      "PhaseStory_06_05"
+    ],
+    [
+      "第4年4月 · 邪经试药 · 血衣狂徒",
+      "PhaseStory_06_07"
+    ],
+    [
+      "第4年5月 · 邪经试药 · 药徒白苓",
+      "PhaseStory_06_08"
+    ],
+    [
+      "第4年12月 · 邪经试药 · 谷长生",
+      "PhaseStory_06_Boss"
+    ],
+    [
+      "第4年1月 · 栖梧寺借相入画 · 无颜画傀",
+      "PhaseStory_10_02"
+    ],
+    [
+      "第4年4月 · 栖梧寺借相入画 · 纸袍鬼",
+      "PhaseStory_10_07"
+    ],
+    [
+      "第4年5月 · 栖梧寺借相入画 · 黑签僧",
+      "PhaseStory_10_08"
+    ],
+    [
+      "第4年6月 · 栖梧寺借相入画 · 镜中魇",
+      "PhaseStory_10_09"
+    ],
+    [
+      "第4年6月 · 栖梧寺借相入画 · 描相僧",
+      "PhaseStory_10_11"
+    ],
+    [
+      "第4年9月 · 栖梧寺借相入画 · 千面罗汉",
+      "PhaseStory_10_16"
+    ],
+    [
+      "第4年9月 · 栖梧寺借相入画 · 背画金刚",
+      "PhaseStory_10_17"
+    ],
+    [
+      "第4年12月 · 栖梧寺借相入画 · 空相",
+      "PhaseStory_10_Boss"
+    ],
+    [
+      "第4年1月 · 西岭异仙 · 白首锄鬼",
+      "PhaseStory_17_01"
+    ],
+    [
+      "第4年2月 · 西岭异仙 · 护祠村丁",
+      "PhaseStory_17_02"
+    ],
+    [
+      "第4年2月 · 西岭异仙 · 黑杖祠祝",
+      "PhaseStory_17_03"
+    ],
+    [
+      "第4年4月 · 西岭异仙 · 白头刀客",
+      "PhaseStory_17_07"
+    ],
+    [
+      "第4年7月 · 西岭异仙 · 田中谷傀",
+      "PhaseStory_17_13"
+    ],
+    [
+      "第4年9月 · 西岭异仙 · 诱祭使",
+      "PhaseStory_17_18"
+    ],
+    [
+      "第4年12月 · 西岭异仙 · 祁长青",
+      "PhaseStory_17_Boss"
+    ],
+    [
+      "第4年2月 · 晏无恕遗卷 · 劫卷刀客",
+      "PhaseStory_19_03"
+    ],
+    [
+      "第4年4月 · 晏无恕遗卷 · 掳书匪",
+      "PhaseStory_19_07"
+    ],
+    [
+      "第4年6月 · 晏无恕遗卷 · 臧凌",
+      "PhaseStory_19_11"
+    ],
+    [
+      "第4年7月 · 晏无恕遗卷 · 夺卷执事",
+      "PhaseStory_19_13"
+    ],
+    [
+      "第4年12月 · 晏无恕遗卷 · 顾承书",
+      "PhaseStory_19_Boss"
+    ],
+    [
+      "第5年1月 · 贼王出世 · 吊丧刀客",
+      "PhaseStory_05_01"
+    ],
+    [
+      "第5年3月 · 贼王出世 · 红布马贼",
+      "PhaseStory_05_05"
+    ],
+    [
+      "第5年4月 · 贼王出世 · 抢粮饿卒",
+      "PhaseStory_05_06"
+    ],
+    [
+      "第5年8月 · 贼王出世 · 守隘刀客",
+      "PhaseStory_05_16"
+    ],
+    [
+      "第5年10月 · 贼王出世 · 贼王亲随",
+      "PhaseStory_05_19"
+    ],
+    [
+      "第5年12月 · 贼王出世 · 申万魁",
+      "PhaseStory_05_Boss"
+    ],
+    [
+      "第5年1月 · 千机阁空殿朝拜 · 弃案木傀",
+      "PhaseStory_15_01"
+    ],
+    [
+      "第5年2月 · 千机阁空殿朝拜 · 纵火童偶",
+      "PhaseStory_15_02"
+    ],
+    [
+      "第5年2月 · 千机阁空殿朝拜 · 负货木傀",
+      "PhaseStory_15_03"
+    ],
+    [
+      "第5年4月 · 千机阁空殿朝拜 · 失心机师",
+      "PhaseStory_15_07"
+    ],
+    [
+      "第5年6月 · 千机阁空殿朝拜 · 百手工傀",
+      "PhaseStory_15_11"
+    ],
+    [
+      "第5年7月 · 千机阁空殿朝拜 · 守阶铁傀",
+      "PhaseStory_15_14"
+    ],
+    [
+      "第5年9月 · 千机阁空殿朝拜 · 奉龛铁卫",
+      "PhaseStory_15_17"
+    ],
+    [
+      "第5年12月 · 千机阁空殿朝拜 · 镇阙",
+      "PhaseStory_15_Boss"
+    ],
+    [
+      "第5年1月 · 怪蕈失驭 · 弃篓行尸",
+      "PhaseStory_16_02"
+    ],
+    [
+      "第5年3月 · 怪蕈失驭 · 敲锣尸",
+      "PhaseStory_16_05"
+    ],
+    [
+      "第5年6月 · 怪蕈失驭 · 假郎中",
+      "PhaseStory_16_11"
+    ],
+    [
+      "第5年7月 · 怪蕈失驭 · 背蕈尸",
+      "PhaseStory_16_14"
+    ],
+    [
+      "第5年10月 · 怪蕈失驭 · 引尸贼",
+      "PhaseStory_16_19"
+    ],
+    [
+      "第5年12月 · 怪蕈失驭 · 山腹尸君",
+      "PhaseStory_16_Boss"
+    ],
+    [
+      "第5年2月 · 黑雨索人 · 灰背狼怪",
+      "PhaseStory_18_03"
+    ],
+    [
+      "第5年3月 · 黑雨索人 · 白耳豺客",
+      "PhaseStory_18_06"
+    ],
+    [
+      "第5年4月 · 黑雨索人 · 旧裙山狐",
+      "PhaseStory_18_07"
+    ],
+    [
+      "第5年5月 · 黑雨索人 · 石嘴罴怪",
+      "PhaseStory_18_10"
+    ],
+    [
+      "第5年5月 · 黑雨索人 · 灰狼粮使",
+      "PhaseStory_18_09"
+    ],
+    [
+      "第5年7月 · 黑雨索人 · 披衣老豺",
+      "PhaseStory_18_13"
+    ],
+    [
+      "第5年7月 · 黑雨索人 · 黑豺头领",
+      "PhaseStory_18_14"
+    ],
+    [
+      "第5年9月 · 黑雨索人 · 人面狼将",
+      "PhaseStory_18_17"
+    ],
+    [
+      "第5年12月 · 黑雨索人 · 黑山君",
+      "PhaseStory_18_Boss"
+    ],
+    [
+      "第6年1月 · 承霄观请仙 · 持幡观徒",
+      "PhaseStory_07_01"
+    ],
+    [
+      "第6年2月 · 承霄观请仙 · 坛下泥鬼",
+      "PhaseStory_07_03"
+    ],
+    [
+      "第6年4月 · 承霄观请仙 · 赤枪执事",
+      "PhaseStory_07_07"
+    ],
+    [
+      "第6年5月 · 承霄观请仙 · 监刑长老",
+      "PhaseStory_07_10"
+    ],
+    [
+      "第6年8月 · 承霄观请仙 · 血衣疯道",
+      "PhaseStory_07_16"
+    ],
+    [
+      "第6年12月 · 承霄观请仙 · 沈无咎",
+      "PhaseStory_07_Boss"
+    ],
+    [
+      "第6年1月 · 红月入梦 · 迷灯客",
+      "PhaseStory_13_01"
+    ],
+    [
+      "第6年2月 · 红月入梦 · 梦游弟子",
+      "PhaseStory_13_03"
+    ],
+    [
+      "第6年12月 · 红月入梦 · 谢枕山",
+      "PhaseStory_13_Boss"
+    ],
+    [
+      "第6年2月 · 魔门残部合流 · 征饷刀客",
+      "PhaseStory_20_03"
+    ],
+    [
+      "第6年2月 · 魔门残部合流 · 叛徒阮直",
+      "PhaseStory_20_04"
+    ],
+    [
+      "第6年4月 · 魔门残部合流 · 内应黎矶",
+      "PhaseStory_20_08"
+    ],
+    [
+      "第6年7月 · 魔门残部合流 · 押徒使",
+      "PhaseStory_20_13"
+    ],
+    [
+      "第6年9月 · 魔门残部合流 · 黑旗寨主",
+      "PhaseStory_20_17"
+    ],
+    [
+      "第6年12月 · 魔门残部合流 · 韩造",
+      "PhaseStory_20_Boss"
+    ],
+    [
+      "第6年1月 · 太幽宫 · 掘坟力士",
+      "PhaseStory_21_01"
+    ],
+    [
+      "第6年2月 · 太幽宫 · 秉灯刑使",
+      "PhaseStory_21_03"
+    ],
+    [
+      "第6年2月 · 太幽宫 · 掘坟客",
+      "PhaseStory_21_02"
+    ],
+    [
+      "第6年4月 · 太幽宫 · 描骨道人",
+      "PhaseStory_21_07"
+    ],
+    [
+      "第6年7月 · 太幽宫 · 换骨武者",
+      "PhaseStory_21_13"
+    ],
+    [
+      "第6年10月 · 太幽宫 · 太幽剑使",
+      "PhaseStory_21_19"
+    ],
+    [
+      "第6年12月 · 太幽宫 · 执像使",
+      "PhaseStory_21_Boss"
+    ],
+    [
+      "第7年2月 · 伏渊魔剑 · 青衫剑侍",
+      "PhaseStory_02_03"
+    ],
+    [
+      "第7年3月 · 伏渊魔剑 · 守关剑客",
+      "PhaseStory_02_05"
+    ],
+    [
+      "第7年6月 · 伏渊魔剑 · 封祠长老",
+      "PhaseStory_02_11"
+    ],
+    [
+      "第7年10月 · 伏渊魔剑 · 断潮剑卫",
+      "PhaseStory_02_19"
+    ],
+    [
+      "第7年11月 · 伏渊魔剑 · 顾寒铮",
+      "PhaseStory_02_Boss"
+    ],
+    [
+      "第7年1月 · 北朔入关 · 朔军探卒",
+      "PhaseStory_08_01"
+    ],
+    [
+      "第7年4月 · 北朔入关 · 收编武师",
+      "PhaseStory_08_08"
+    ],
+    [
+      "第7年5月 · 北朔入关 · 朔庭刀尉",
+      "PhaseStory_08_10"
+    ],
+    [
+      "第7年8月 · 北朔入关 · 乌披铁骑",
+      "PhaseStory_08_16"
+    ],
+    [
+      "第7年10月 · 北朔入关 · 北朔前军统领",
+      "PhaseStory_08_19_Vanguard"
+    ],
+    [
+      "第7年11月 · 北朔入关 · 赫连朔",
+      "PhaseStory_08_Boss"
+    ],
+    [
+      "第7年1月 · 宫中求丹 · 掳徒校尉",
+      "PhaseStory_09_01"
+    ],
+    [
+      "第7年2月 · 宫中求丹 · 京畿武卒",
+      "PhaseStory_09_03"
+    ],
+    [
+      "第7年5月 · 宫中求丹 · 试丹御医",
+      "PhaseStory_09_09"
+    ],
+    [
+      "第7年8月 · 宫中求丹 · 丹狱戟卫",
+      "PhaseStory_09_15"
+    ],
+    [
+      "第7年11月 · 宫中求丹 · 裴延年",
+      "PhaseStory_09_Boss"
+    ]
+  ],
+  "characters": [
+    "沈砚秋",
+    "苏清漪",
+    "白洛尘",
+    "姜书兰",
+    "柳如烟"
+  ],
+  "finales": [
+    "FinalBossEvent",
+    "FinalBossEvent2",
+    "FinalBossEvent3"
+  ]
+}
