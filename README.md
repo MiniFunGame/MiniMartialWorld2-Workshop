@@ -18,8 +18,6 @@
 | --- | --- | --- |
 | 做一招武功，附带计略 | [武学与计略](briefs/moves.md) | [借桨](downloads/FirstOar.zip) · [青叶问道](downloads/GreenLeaf.zip) |
 | 多次命中后选卡 | [战斗与选卡](briefs/battle.md) | [破云剑](downloads/CloudSword.zip) · [雷印引仙](downloads/StormSeal.zip) |
-| 任务、委托、同行 | [任务与伙伴](briefs/journey.md) | [护送药童](downloads/HerbalEscort.zip) · [灯市巡夜](downloads/NightWatch.zip) |
-| 拜师与晋升 | [独立门派](briefs/sect.md) | [照江门](downloads/InkSect.zip) |
 | 开商店、做配方 | [道具与制作](briefs/shop.md) | [灵芝丸](downloads/SpiritPill.zip) |
 | 做一整个周目 | [模式与结局](briefs/mode.md) | [北境来客](downloads/NorthernPass.zip) · [末班渡船](downloads/LastFerry.zip) |
 | 新侠客与立绘 | [侠客与对手](briefs/hero.md) | [练武场改造](downloads/TrainingGround.zip) · [渡口来客](downloads/DockGuard.zip) |

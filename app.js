@@ -19,7 +19,7 @@ function article(id){
  const [title,intro,category,pack]=pages[id];
  const side=k=>`<a class="${id===k?'active':''}" href="#${k}">${pages[k][0]}</a>`;
  const next=chapterOrder[chapterOrder.indexOf(id)+1];
- const brief={move:'moves',tactic:'moves',story:'journey',portrait:'hero',stage:'hero',combat:'battle',wish:'battle',storm:'battle',vfx:'battle',enemy:'mode',mode:'mode',ending:'mode',sects:'sect','quests-and-companions':'journey','battle-actions':'battle','battle-hooks':'battle','campaign-content':'mode','story-and-progression':'shop'}[id];
+ const brief={move:'moves',tactic:'moves',portrait:'hero',stage:'hero',combat:'battle',wish:'battle',storm:'battle',vfx:'battle',enemy:'mode',mode:'mode',ending:'mode','battle-actions':'battle','battle-hooks':'battle','campaign-content':'mode','story-and-progression':'shop'}[id];
  const body = (brief?faq('获取专题文档 · AI 辅助',briefRow(brief)):'')+docs[id]().join('');
  return `<div class="wrap layout"><aside>${sidebar(side)}</aside><details class="mobileContents"><summary>全部章节</summary>${sidebar(side)}</details>
  <article class="article"><div class="crumb">${link('home','工坊首页')}　/　${category?link('topics','制作教程')+'　/　':''}${title}</div>

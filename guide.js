@@ -9,7 +9,7 @@ const sidebar=render=>sections.map(([title,keys])=>'<b>'+title+'</b>'+keys.map(r
 const chapterOrder=sections.flatMap(s=>s[1]);
 Object.assign(pages,{
  ai:['AI 辅助','先想好玩家会遇到什么、能做哪些选择。你可以自己修改示例，也可以借助 AI 整理思路、检查脚本。'],
- walkthrough:['从想法到成品','五个不用准备图片和音效的案例。先看提问方法，再对照脚本，最后到游戏里验证。'],
+ walkthrough:['从想法到成品','四个不用准备图片和音效的案例。先看提问方法，再对照脚本，最后到游戏里验证。'],
  install:['安装与启用','已有 ZIP 或两个代码文件？从这里开始。以下步骤适用于 Windows 横屏版。'],
  capabilities:['能做什么','选一个接近你想法的示例，看看能改哪些地方。'],
  api:['接口手册','按字段名或中文用途查询。先看所在的表，再查取值、条件和示例。'],
@@ -26,7 +26,7 @@ const copySource=(key,label)=>'<button class="btn copy" data-source="'+key+'">'+
 const prompts=[
  ['第一次做模组','请先读附件 MODDING.md，替我做《小小侠客模拟器2》模组。通常模式第四月遇到船夫，选学「逆潮掌」（威力155%，内力60，冷却2，命中回最大气血10%，不限次数）或拿30铜钱。只用文字。请给完整 manifest.json、main.lua，打包时只套一层作品文件夹。附上两条路线各自的测试步骤。不能提供附件就按文件分别贴出全部内容。'],
  ['制作一套武学','按附件设计围绕【连击／反击／回血】的流派。说明获取月份、招式、计略和装配方式。列出触发时机、影子追击是否计数、每场上限与冷却。先做一招一计，不用外部素材，交付完整文件。'],
- ['写任务与分支','我想写【故事】。先画出接取、拒绝、完成、过期四条路径。需要在目标页主动前往，跨月记录进度。把奖励放在完成分支，拒绝后不能领奖。请交付完整文件和逐月测试表。'],
+ ['写分支奇遇','我想写【故事】。请设计两个不同选择，让玩家的决定影响后续剧情。用标记记录选择，确保每条路线都能走完，奖励只发一次。请交付完整文件和分支测试表。'],
  ['创建独立模式','我的模式叫【名称】，希望【开场资源、关键月份、敌人、结局】。按附件选择有效的原版终局，列出模式和每个事件的绑定关系，只影响本模式，给出两条可达路线和完整文件。'],
  ['评估一个想法','我要实现【玩法】。请把每个效果对应到文档中的表、字段和示例。分开说明能直接做的、需取舍的和缺少依据的部分。暂时不要写代码，先让我确认取舍。'],
  ['修改现有作品','请在附件里的原作上只改【需求】。保留模组 ID、旧存档标记、未改动的机制和素材路径，更新版本与文案。列出改动、旧档影响，给出完整替换文件及回退办法。'],
@@ -38,7 +38,7 @@ function briefRow(key){
  return '<div class="brief"><strong>'+title+'<small>'+Math.ceil(new TextEncoder().encode(body).length/1024)+' KiB</small></strong><button class="copy" data-brief="'+key+'">'+icon('copy')+' 复制</button><a href="briefs/'+key+'.md" download>'+icon('download')+' 下载</a></div>';
 }
 docs.ai=()=>[
- p('想马上试一次？打开'+link('walkthrough','五个完整案例')+'，一键复制玩法和对应的开发规则，无需另传附件。'),
+ p('想马上试一次？打开'+link('walkthrough','四个完整案例')+'，一键复制玩法和对应的开发规则，无需另传附件。'),
  '<div class="guideBox"><h2>第一步　准备开发资料</h2>'+
  p('文档包含可用字段、原版名称、战斗规则和完整示例。需要辅助时，可以把它作为附件提供给你常用的 AI。')+
  actions('<a class="btn primary" download href="MODDING.md">'+icon('download')+'下载 MODDING.md</a>',copySource('manual','复制完整文档'))+
@@ -71,8 +71,6 @@ const abilities=[
  ['自创招式、命中回血','move','先发招式，再到装配页上阵。'],
  ['计略、低血触发','tactic','拿到计略后还需装配。'],
  ['定时奇遇、选择与分支','story','区分定时事件、随机事件和后续对话。'],
- ['任务、同行伙伴','quests-and-companions','在目标页查看进度，一次只能有一名伙伴同行。'],
- ['拜师、晋升和传承','sects','独立门派和原版宗门可共存。'],
  ['商店、道具与制作','campaign-content','用本包道具 ID 连接配方与剧情交付。'],
  ['新增侠客、难度','base','侠客沿用原版可选模板。'],
  ['新模式和结局','mode','可定制周目、连战与尾声，终局从原版三场中选。'],
@@ -81,14 +79,13 @@ const abilities=[
 ];
 docs.capabilities=()=>[h('可以从这些玩法开始'),...abilities.map(([name,key,note])=>p(link(key,name)+'　'+note)),
  h('有条件才能做到'),p('脚本可以配置'+link('settings','设置默认值')+'，当前简化面板没有切换按钮。让玩家在剧情选项里做决定，就能用 flags 记住偏好。'),
- h('当前没有开放的功能'),p('模组无法直接改游戏界面、调用 Unity 对象、联网或读写任意文件。想做独立地图时，可以考虑把地点写成可前往的任务和相连的对决。先确认这样的体验符合你的想法。'),action('ai','让 AI 评估我的创意')];
+ h('当前没有开放的功能'),p('模组无法直接改游戏界面、调用 Unity 对象、联网或读写任意文件。想做独立地图时，可以考虑把地点写成相互衔接的奇遇和对决。先确认这样的体验符合你的想法。'),action('ai','让 AI 评估我的创意')];
 const packGuide={
  GreenLeaf:['move','入门 · 收费选项与免费出口','move'],CloudSword:['storm','战斗 · 每三次命中选卡','combat'],
- HerbalEscort:['quests-and-companions','任务 · 护送与招募','story'],NorthernPass:['mode','模式 · 买票、连战与三种尾声','ending'],
+ NorthernPass:['mode','模式 · 买票、连战与三种尾声','ending'],
  SpiritPill:['campaign-content','经营 · 第一次制作才发钱','examples'],
  FirstOar:['move','新手 · 改一招','start'],DockGuard:['portrait','入门 · 换图','portrait'],LastFerry:['mode','进阶 · 完整周目','mode'],
- NightWatch:['quests-and-companions','任务 · 主动前往','night'],FerryWatch:['quests-and-companions','伙伴 · 好感与同行','story'],
- InkSect:['sects','门派 · 晋升传承','stage'],TidePost:['story-and-progression','经营 · 材料交付','examples'],
+ TidePost:['story-and-progression','经营 · 材料交付','examples'],
  MoonlitTeahouse:['base','侠客 · 随机奇遇','support'],TrainingGround:['portrait','侠客 · 练习人偶','portrait'],
  PineLanternTrial:['campaign-content','独立模式 · 修炼与技艺','mode'],SnowPass:['story-and-progression','连战 · 分支结局','ending'],
  RainNeedle:['battle-hooks','战斗 · 连击与状态','combat'],DrumRing:['battle-hooks','战斗 · 敌人策略','enemy'],StormSeal:['storm','战斗 · 选卡与祈愿','storm']};
@@ -96,7 +93,6 @@ const packTags=['FirstOar',...Object.keys(packGuide).filter(k=>k!=='FirstOar')];
 const cases={
  GreenLeaf:['moves','通常模式第四月给我一次选择。付十钱学青叶指，威力 125%，命中恢复最大气血的 12%，不限次数。没钱也能离开。','收费选项要和免费出口并列。自创招式用 move 发内部 ID，uses 留空才能不限次数。','先试钱不够的情况，再准备十钱重试。学会后上阵，确认能反复施放。'],
  CloudSword:['battle','通常模式第四月学破云剑，每三次命中选回血 15% 或追加 150% 攻击。影子命中不计，自动战斗选追击。','命中回调先排除影子，再读取本场计数。第三次弹出选项时把计数清零，auto = 2 指向第二项。','找足够耐打的对手。数本招第 3 次与第 6 次有效命中，分别试回血和追击，再开自动战斗验证。'],
- HerbalEscort:['journey','第四月接护送药童，次月开始从目标页主动拜访两次，最迟第七月完成。奖励 50 铜钱，药童立刻同行，每两次主角行动回血 5%。','任务进度控制领奖。把第二次拜访的奖励、完成和招募写在同一个选项，检查未接任务时记录是否为空。','第四月接取后当月不能去，第五、六月分别拜访。另开一局拒绝，再试接取后拖到第八月，均不应领奖。'],
  SpiritPill:['shop','通常模式第七到十月每月卖一份十钱灵芝。用两份制一颗灵芝丸，战斗时回血 20%，首次制成才奖励 50 铜钱。','购买和制作分开。每次制作都给药丸，只有未记录首次奖励标记时才同时给钱。','第七、八月各买一份并制作，再于第九、十月重复。应拿到两颗丸子，只有第一次额外给钱。'],
  NorthernPass:['mode','独立模式开局多 25 钱。第五月花 15 钱买票，再决定是否连战两人。放弃退 5 钱，获胜奖 40 钱。第十四月打赢宗微后按经历写三种尾声。','收费和对决不能放在同一个选项。先买票，跳转到 linked 再选择迎战。用两个标记区分胜利和退票。','分别走不买、退票和连战获胜三条路线。三条线都打赢宗微，核对尾声。连战失败时应回到普通尾声。']
 };
@@ -109,7 +105,7 @@ docs.walkthrough=()=>[p('选一个接近你想法的例子，点「复制需求�
 const categories={
  '全部':packTags,
  '新手':['FirstOar','GreenLeaf','DockGuard','MoonlitTeahouse'],
- '剧情与伙伴':['HerbalEscort','NightWatch','FerryWatch','InkSect','TrainingGround'],
+ '侠客与立绘':['TrainingGround','DockGuard','MoonlitTeahouse'],
  '战斗':['CloudSword','StormSeal','SnowPass','RainNeedle','DrumRing'],
  '模式与经营':['NorthernPass','LastFerry','SpiritPill','TidePost','PineLanternTrial'],
  '无需自带素材':packTags.filter(k=>!samples.packs[k].assets?.length)
@@ -120,7 +116,7 @@ function filterPacks(query){
   const m=samples.packs[k];
   return [k,m.title,m.id,m.description,packGuide[k][1]].join(' ').toLowerCase().includes(query);
  });
- el('packCount').textContent=hits.length?'共 '+hits.length+' 个示例':'没有找到。请切回全部，或试试「招式」「同行」「连战」。';
+ el('packCount').textContent=hits.length?'共 '+hits.length+' 个示例':'没有找到。请切回全部，或试试「招式」「立绘」「连战」。';
  el('packs').innerHTML=hits.map(packCard).join('');
 }
 function packCard(key){
@@ -158,8 +154,6 @@ function chapter(text){
    i--;out.push(html+'</table>');
   }else if(s.startsWith('## ')){
    out.push(h(inlineMd(s.slice(3))));
-   if(s.includes('从任务页主动推进'))out.push(screenshot('quest','灯市巡夜 · 从「目标」翻到任务页，按钮显示「前往灯市」。进度和截止月份在任务标题下方。'));
-   if(s.includes('登记伙伴'))out.push(screenshot('companion','渡口寻舟 · 翻到伙伴页，核对同行状态、好感和助战频率。看到「暂别」就表示这位伙伴已在同行。'));
   }
   else if(s.startsWith('### '))out.push('<h3>'+inlineMd(s.slice(4))+'</h3>');
   else out.push(p(inlineMd(s.replace(/^- /,'• '))));
@@ -172,11 +166,11 @@ for(const [key,title] of Object.entries(samples.chapters)){
 }
 function copySourceArticle(key){return '<button class="btn copy" data-article="'+key+'">'+icon('copy')+'复制本章</button>'}
 const apiLabels={
- 'main.lua':'顶层模块',moves:'自创招式 威力 回血',tactics:'计略 防御',heroes:'新增侠客',difficulties:'难度',techniques:'调整与替换原版招式',portraits:'立绘',modes:'独立模式',hooks:'周目回调',encounters:'奇遇 剧情',stage_opponents:'追加敌人',trainings:'修炼',crafts:'技艺 配方',items:'道具 商店',finales:'终局 结局',duels:'对决 连战',quests:'任务',companions:'伙伴 同行',statuses:'状态',battle_hooks:'战斗回调',resources:'战斗资源',animations:'特效 图集',sects:'门派',settings:'脚本设置'};
+ 'main.lua':'顶层模块',moves:'自创招式 威力 回血',tactics:'计略 防御',heroes:'新增侠客',difficulties:'难度',techniques:'调整与替换原版招式',portraits:'立绘',modes:'独立模式',hooks:'周目回调',encounters:'奇遇 剧情',stage_opponents:'追加敌人',trainings:'修炼',crafts:'技艺 配方',items:'道具 商店',finales:'终局 结局',duels:'对决 连战',statuses:'状态',battle_hooks:'战斗回调',resources:'战斗资源',animations:'特效 图集',settings:'脚本设置'};
 const ref=samples.reference;
 const fieldKeys=['main.lua',...ref.fields['main.lua'],...Object.keys(ref.fields).filter(k=>k!=='main.lua'&&!ref.fields['main.lua'].includes(k))];
 const inputBox=(id,label)=>'<input class="lookup" type="search" id="'+id+'" aria-label="'+label+'" placeholder="'+label+'">';
-docs.api=()=>[p('输入 <code>heal_on_hit</code>、<code>门派</code> 或 <code>quests.visit</code>。展开后点击字段复制。查层级时，先从 main.lua 顶层模块开始。'),
+docs.api=()=>[p('输入 <code>heal_on_hit</code>、<code>招式</code> 或 <code>items.use</code>。展开后点击字段复制。查层级时，先从 main.lua 顶层模块开始。'),
  actions(download('data/api.json','下载字段与对决 JSON'),action('base','接口用法'),action('capabilities','按玩法找教程')),
  tip('有些字段省略时有特殊含义。例如 uses 省略表示不限次数，手填 0 会报错。条件、互斥和引用规则请结合各章阅读。'),
  inputBox('fieldq','搜索字段或用途'),'<p id="fieldCount" role="status"></p><div id="fieldList"></div>'];
@@ -229,8 +223,7 @@ const issues=[
  ['立绘、封面或声音没有显示','图片 素材 assets 重复列出 音效 WAV PNG jpg 1024','封面 preview.png 或 preview.jpg 与清单同层。素材放 assets，清单只写小写文件名，合计最多 8 个。每张图最大 1 MiB、边长最多 1024。WAV 需 16 位 PCM、最多 3 秒且不超过 512 KiB。','vfx'],
  ['指定月份没有触发剧情','不触发 没出现 模式 奇遇 无条件免费选项','只启用一包，确认模式和累计月份。固定月份用 scheduled，别留成 random。检查 when、once 和存档进度，使用条件、交付或费用时保留一个免费出口。','story-and-progression'],
  ['改了数值却没有生效','旧档 上阵 没有获得 计略 装配 触发','确认编辑的是当前启用的目录。刷新、重新启用、新开一局。检查获得途径和装配，替换原版招式要先把原招上阵。journey_start 只在新局结算。','move'],
- ['找不到引用的招式、对决或任务','找不到本模组 找不到原版 next 剧情不能循环 manual linked','原版武学用精确名称，自创武学用本包 ID。choice.duel 要对应 duels.id，next 指向 linked，任务 visit.story 指向 manual。检查是否误用了显示名称。','ids'],
- ['任务页无法再次前往','目标页 前往 灰色 过期 进度','检查任务是否已接、仍在期限内且未完成。重复访问的 manual 剧情要填 once = false。同一个手动剧情每月最多结算一次，选择离开也会用掉当月机会。','quests-and-companions'],
+ ['找不到引用的招式或对决','找不到本模组 找不到原版 next 剧情不能循环 manual linked','原版武学用精确名称，自创武学用本包 ID。choice.duel 要对应 duels.id，next 指向 linked。检查是否误用了显示名称。','ids'],
  ['没有设置或上传按钮','Steam 上传 发布 设置 调整','当前简化面板没有可确认的设置切换和作品上传按钮。用剧情选项让玩家自行选择，先分享独立作品 ZIP。','publish']
 ];
 function issueMatches(q){
@@ -252,7 +245,7 @@ docs.updates=()=>[h('三个版本分别看哪里'),table([['apiVersion','清单�
  h('读旧档时出现模组核对'),p('看到「未安装」「未启用」「内容已变」或「新增」时，先核对列表。取消读取会保留原存档。希望沿用旧玩法就先恢复原来的文件和启用组合。确认继续会按当前启用的模组运行，可能影响后续剧情和奖励。请先备份，测试更新优先开新局。'),
  h('两个模组一起开会怎样'),p('最多同时启用 16 包，相同 id 只能启用一个版本。新增侠客、模式、招式、计略等重名会冲突。多个替换规则同时满足条件时，按模组 id 的字符顺序优先采用第一条。招式数值调整会合计，再限制到允许范围。'),
  p('先分别验证两个包，再同时启用。如果分开正常、一起异常，记录两份清单的 id、版本和复现步骤。停用不会撤回已写入存档的奖励。'),
- h('本版指南的变化'),p('雷印引仙 1.0.1 调整了请仙选项，让原版祈愿结算提供卡面写的 1 点愿力。更新后请重新启用。'),p('新增 模组开发文档、原版名称与字段查询、任务和伙伴等专题、错误检索与独立示例 ZIP。旧版选卡和招式页面保留 Lua 教程，修改与打包由玩家自行完成。'),actions(action('ai','取用开发文档'),action('support','遇到问题'))];
+ h('本版指南的变化'),p('雷印引仙 1.0.1 调整了请仙选项，让原版祈愿结算提供卡面写的 1 点愿力。更新后请重新启用。'),p('新增模组开发文档、原版名称与字段查询、剧情和战斗等专题、错误检索与独立示例 ZIP。旧版选卡和招式页面保留 Lua 教程，修改与打包由玩家自行完成。'),actions(action('ai','取用开发文档'),action('support','遇到问题'))];
 function filterGuide(target){
  const q=target.value.trim().toLowerCase();
  if(target.id==='packq')filterPacks(q);

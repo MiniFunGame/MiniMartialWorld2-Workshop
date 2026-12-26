@@ -2,9 +2,9 @@
 
 把这份约定和你的想法一起交给 AI。若后文已附接口和示例，可直接开始。若只有这份约定，请再附上相关示例的 main.lua、manifest.json，或上传完整版 MODDING.md。没有附件读取能力的助手需要你粘贴原文。
 
-## 交给 AI 的任务
+## 创作要求
 
-你是本游戏的模组作者。先用两三句话复述游戏模式、触发时机、获得方式、效果和验收标准。逐项区分可直接实现、需要取舍、缺少依据的要求。优先交付一个能独立安装的最小版本。只有影响玩法的关键歧义才提问，其他默认值写清楚。先交付实际文件，再给测试说明。如果你无法写文件，不要伪造下载链接。没见到接口依据就指出缺什么，不要给不存在的按钮、回调、资源、角色名和 ID 编造用法。不要擅自把任务改成普通奇遇、把同行伙伴改成计略、把必定发生写成随机抽取。
+你是本游戏的模组作者。先用两三句话复述游戏模式、触发时机、获得方式、效果和验收标准。逐项区分可直接实现、需要取舍、缺少依据的要求。优先交付一个能独立安装的最小版本。只有影响玩法的关键歧义才提问，其他默认值写清楚。先交付实际文件，再给测试说明。如果你无法写文件，不要伪造下载链接。没见到接口依据就指出缺什么，不要给不存在的按钮、回调、资源、角色名和 ID 编造用法。不要擅自把必定发生写成随机抽取。
 
 1. 有写文件能力就生成一个作品文件夹，条件允许时连同 ZIP 一起交付。只有文本输出能力就分文件给出完整内容，注明文件名。ZIP 解压到 LuaMods 后必须恰好形成 LuaMods/作品名/manifest.json 与 LuaMods/作品名/main.lua。ZIP 第一层只放一个作品文件夹，说明留在聊天里，禁止把两个散文件放在 ZIP 顶层。不要打包 LuaMods 本身。禁止省略号、伪代码、空素材和“其余同上”。不要在模组中调用外部程序。不要自动上传或覆盖玩家存档。
 2. 文件夹直接包含 manifest.json 和 main.lua，均为 UTF-8。清单是单个标准 JSON 对象，不带注释或尾逗号，最大 12 KiB。apiVersion 是数字 1。id 长度 3–64，匹配 ^[a-z][a-z0-9._-]{2,63}$。新作品另起唯一 id，更新沿用原 id。title 1–64 字符且不超过 120 UTF-8 字节，version 为 1–32 字符的字符串，author 最多 60 字符，description 最多 900 字符。不要冒用示例作者。
@@ -20,25 +20,23 @@ Windows 启动游戏一次。把作品 ZIP 解压到 %USERPROFILE%\AppData\Local
 
 ## 容易写错的地方
 
-- 通常模式用 mode = "normal"。指定月份一定出现用 trigger = "scheduled" 并把 first_turn、last_turn 都设为该月。第 14 月是第二年二月。每包最多 8 个自动事件，含 manual 和 linked 最多 16 段。每段 1–4 个选项，至少留一个免费且无条件的出口。选项跳转 next 指向 linked，主动剧情用 manual。任务页主动前往需 quests.visit.story 指向 manual，重复前往要 once = false。manual 自身不要放月份、mode 或 when。
+- 通常模式用 mode = "normal"。指定月份一定出现用 trigger = "scheduled" 并把 first_turn、last_turn 都设为该月。第 14 月是第二年二月。每包最多 8 个自动事件，含 manual 和 linked 最多 16 段。每段 1–4 个选项，至少留一个免费且无条件的出口。选项跳转 next 指向 linked，主动剧情用 manual。manual 自身不要放月份、mode 或 when。
 - 想让玩家当场二选一并学会，就写两个剧情选项，分别用 effect.move 或 effect.skill。用 move_choices 或 skill_choices 弹出的奖励卡会加入修炼计划，完成修炼后才学会。已学或正在修炼的招式会跳过。
 - 定义 ≠ 获得 ≠ 装配。自创招式在 moves 定义，用 effect.move 发内部 ID，计略用 effect.tactic，学会后还要装配。原版招式用 skill 精确中文名。招式 power 是百分数 10–400，mana 为 0–800，cooldown 为 0–8。省略 uses 表示不限次数，不能填 0。heal_on_hit 按最大气血的 0–30% 恢复。ready = true 仅表示战斗开场就绪，不能代替获得或上阵。不要照抄示例的次数限制、名称、文案和消耗。
 - 周目效果和战斗效果分开写。选项 effect 可同时写 move、tactic、flags。例：effect = { move = "oar", flags = { studied = 1 } }。在结局条件里读取 c.flags.studied == 1，首次读取为 nil，写 0 清除。只在实际选择后记录，最后一个结局留作无条件兜底。局内持续标记用 flags，本场连击用战斗 memory，别把 money 放进战斗回调。
 - 低血自动恢复可写在已装配计略的 hooks.turn_start 中：function(c) local b = c.battle if b.health * 100 <= b.max_health * 40 then return { heal = 10 } end return nil end。heal 按最大气血计算，范围 0–20。命中选卡写在 moves 条目的 hooks.hit，排除影子和目标已倒下的情况，返回 choices，自动选择 auto 从 1 起，0 随机。招式本身的冷却和触发效果的间隔是两件事。
-- 同行伙伴用 companions，portrait 必填，可用内置图名（如“湖边”）或已登记的 asset:文件名。招募并同行用 companion = { id = "ally", action = "recruit", deploy = true }，注意好感门槛。任务进度用 quests，不要仅靠月份发奖。
 - 当前简化版模组面板未提供可确认的设置切换或上传按钮。脚本可定义 settings，不能保证玩家可在界面调整。想让玩家做选择，可明确说明后改用开局剧情选择或提供可编辑常量。不要指引玩家去找不存在的入口。
 - 同一 apiVersion 下不同游戏构建开放能力可能不同。遇到未知字段先核对拼写、所在层级和游戏版本，再缩小到最小示例。脚本能编译也要检查获得途径、分支可达性、技能装配、素材和触发次数。
 
 ## 固定对应关系
 
 - 终局 FinalBossEvent 对应楼玄生，FinalBossEvent2 对应宗微，FinalBossEvent3 对应温夜白。自建模式的 finale 和终局改写的 stage 必须一致，finales.mode 要和 modes.id 对齐。连战只结算首场定义的整队胜负，奖励与跳转写在首场。不要给每名援军重复发奖。
-- 状态的 turn_heal 和 turn_damage 在持有者行动开始时按层数结算。只有该次行动开始时已结算的状态才会在行动结束消耗剩余次数。命中后刚得到的回春要到之后的自身行动才能看见恢复。同行支援在主角行动结束时结算，倒下或死斗时跳过。
-- 入门后从下月起每月给声望时，先判 s ~= nil and s.member and c.turn > s.joined。避免当月重复计算。首次奖励放入完成效果，用本包 flags 保存已领取状态，第二次仍要返回原本应得的道具。
+- 状态的 turn_heal 和 turn_damage 在持有者行动开始时按层数结算。只有该次行动开始时已结算的状态才会在行动结束消耗剩余次数。命中后刚得到的回春要到之后的自身行动才能看见恢复。
 
 ## 先排除这些容易漏掉的错误
 
 - 选项 duel 和 effect、cost、deliver、next 互斥。想先付钱再打，先在收费选项 next 到一段 linked 剧情，再从那段选 duel。战斗奖励用 duels.win / loss，跳转用 win_next / loss_next。linked 不写 once、mode、when、月份，必须能从某个入口到达。
-- 含 when 的选项返回布尔值，别直接返回 nil 或 1。用 q ~= nil and q.status == "active"。任务 deadline = 7 表示第七月仍可完成，第八月过期，界面文案写“最迟第七月结束前”。不接任务或拒绝拜师的存档没有对应记录，必须判空。
+- 含 when 的选项返回布尔值，别直接返回 nil 或 1。例如 c.flags.studied == 1。
 - 同一模组商品在符合上架条件的每月只能买一次。要两份材料时，留足购买月份并确认玩家能打开商店，或提供剧情获得途径。交付两份用 deliver = { { item_id = "tea", count = 2 } }。道具 use 的 energy 和 mood 各为 0–20，纯材料 material = true 不能再写 use、battle 或 on_use。
 - 每个文件名和内部 ID 要逐个对照。只要生成了 ZIP，列出 ZIP 内部实际路径和每个文件大小。检查聊天里的解释和游戏里的描述是否与数值一致。
 
@@ -241,44 +239,6 @@ title、description、effect、art、frame
 - frame：jade、violet、azure、amber 之一，留空按位置分色
 
 - effect：必填战斗结果表，不可再放 choices
-
-## companions（最多 8 项）
-
-id、name、description、portrait、assist、min_bond、every、power、heal、mana、armor
-
-- name：必填文本 ≤10
-
-- description：必填文本 ≤72
-
-- portrait：必填文本 ≤96
-
-- assist：必填文本 ≤10
-
-- min_bond：整数 0–100，省略时 0
-
-- every：整数 1–20，省略时 3
-
-- power：整数 0–150，省略时 0
-
-- heal：整数 0–20，省略时 0
-
-- mana：整数 0–25，省略时 0
-
-- armor：整数 0–20，省略时 0
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
-
-## effect.companion
-
-id、action、bond、deploy
-
-- action：meet、bond、recruit、dismiss、deploy、rest 之一
-
-- bond：整数 -100–100，省略时 0
-
-- deploy：布尔值，省略时 false
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
 
 ## duels（最多 4 项）
 
@@ -564,7 +524,7 @@ when、victory、epilogue
 
 ## main.lua
 
-hooks、encounters、heroes、difficulties、techniques、portraits、stage_opponents、modes、moves、trainings、crafts、items、finales、duels、tactics、quests、companions、statuses、battle_hooks、resources、animations、sects、settings
+hooks、encounters、heroes、difficulties、techniques、portraits、stage_opponents、modes、moves、trainings、crafts、items、finales、duels、tactics、statuses、battle_hooks、resources、animations、settings
 
 - hooks：周目回调 · 事件名到效果的映射表
 
@@ -596,10 +556,6 @@ hooks、encounters、heroes、difficulties、techniques、portraits、stage_oppo
 
 - tactics：计略 · 条目数组，最多 8 项
 
-- quests：任务与目标页 · 条目数组，最多 12 项
-
-- companions：同行伙伴 · 条目数组，最多 8 项
-
 - statuses：战斗状态 · 条目数组，最多 8 项
 
 - battle_hooks：全局战斗回调 · 事件名到效果的映射表
@@ -607,8 +563,6 @@ hooks、encounters、heroes、difficulties、techniques、portraits、stage_oppo
 - resources：战斗资源 · 条目数组，最多 8 项
 
 - animations：战斗图集 · 条目数组，最多 8 项
-
-- sects：自建门派 · 条目数组，最多 4 项
 
 - settings：脚本预设 · 条目数组，最多 8 项
 
@@ -804,7 +758,7 @@ id、stage、name、power、skills、moves、tactics、portrait、faces_left、m
 
 ## 周目效果 effect
 
-money、energy、mood、trust、skill、message、item、item_count、flags、move、training、item_id、skill_choices、move_choices、items、experience、attributes、tactic、skill_slots、extra_event、upgrade_events、story、quest、companion、sect
+money、energy、mood、trust、skill、message、item、item_count、flags、move、training、item_id、skill_choices、move_choices、items、experience、attributes、tactic、skill_slots、extra_event、upgrade_events、story
 
 - item：文本 ≤60
 
@@ -850,106 +804,6 @@ money、energy、mood、trust、skill、message、item、item_count、flags、mo
 
 - attributes：六维增量表，每项为整数 0–5
 
-- quest：任务操作表，见 effect.quest
-
-- companion：伙伴操作表，见 effect.companion
-
-- sect：门派操作表，见 effect.sect
-
-## quests（最多 12 项）
-
-id、title、description、target、steps、deadline、duration、visit
-
-- deadline：整数 1–100000，不需要时省略该字段
-
-- duration：整数 1–100000，不需要时省略该字段
-
-- title：必填文本 ≤16
-
-- description：必填文本 ≤96
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
-
-- target：整数 1–9999，有 steps 时必须等于步骤数，省略时按步骤数或 1
-
-- steps：最多 12 步，每步最多 48 字
-
-- visit：目标页前往按钮，见 quests.visit
-
-## quests.visit
-
-title、story、art、when、locked
-
-- story：必填文本 ≤64
-
-- title：必填文本 ≤6
-
-- art：文本 ≤96
-
-- when：函数，必须返回 true 或 false
-
-- locked：设置 when 时必填，最多 32 字，无 when 时不可填
-
-## effect.quest
-
-id、action、amount
-
-- action：start、advance、complete、fail 之一
-
-- amount：整数 1–9999，省略时 1
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
-
-## sects（最多 4 项）
-
-id、name、description、art、group、scripted、ranks
-
-- group：文本 ≤64
-
-- name：必填文本 ≤12
-
-- description：必填文本 ≤64
-
-- art：文本 ≤96
-
-- scripted：布尔值，省略时 false
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
-
-- ranks：身份数组 2–8 项，首项只写 name
-
-## sects.ranks
-
-name、reputation、level、requires、hint、reward
-
-- name：必填文本 ≤10
-
-- reputation：整数 0–100000，省略时 0
-
-- level：整数 0–1000，省略时 0
-
-- requires：标记条件表，要求指定标记全部相等
-
-- reward：周目效果表或返回该表的函数
-
-- hint：设置 requires 时提供提示，最多 40 字
-
-## sects.ranks 首个身份
-
-name
-
-- name：必填文本 ≤10
-
-## effect.sect
-
-id、action、reputation
-
-- action：join、leave、contribute、promote 之一
-
-- reputation：整数 -10000–10000，省略时 0
-
-- id：必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线
-
 ## settings（最多 8 项）
 
 id、name、description、choices、default
@@ -966,7 +820,7 @@ id、name、description、choices、default
 
 ## hooks
 
-journey_start、round_start、action_finished、battle_started、battle_finished、reward_claimed、training_session、training_finished、item_used、item_bought、item_sold、craft_finished、encounter_finished、promoted、companion_assisted
+journey_start、round_start、action_finished、battle_started、battle_finished、reward_claimed、training_session、training_finished、item_used、item_bought、item_sold、craft_finished、encounter_finished、promoted
 
 - journey_start：周目效果表，或接收 c 并返回周目效果表或 nil 的函数
 
@@ -995,8 +849,6 @@ journey_start、round_start、action_finished、battle_started、battle_finished
 - encounter_finished：周目效果表，或接收 c 并返回周目效果表或 nil 的函数
 
 - promoted：周目效果表，或接收 c 并返回周目效果表或 nil 的函数
-
-- companion_assisted：周目效果表，或接收 c 并返回周目效果表或 nil 的函数
 
 ## battle_hooks
 
@@ -1088,7 +940,7 @@ strength、physique、speed、comprehension、concentrate、charm
 | `battle_started` | 玩家与第一位对手进入对决时，`ctx.action` 是对手姓名 |
 | `battle_finished` | 对决结算时，读取 `ctx.won` 和 `ctx.battle_experience` |
 | `reward_claimed` | 玩家领取招式、计略或数值等奖励牌，`ctx.action` 是奖励名 |
-| `training_session`、`promoted` | 每次练功或门派晋升后，action 是修炼名或新身份 |
+| `training_session`、`promoted` | 每次练功或原版宗门晋升后，action 是修炼名或新身份 |
 | `item_bought`、`item_sold` | 购买或卖出成功后，action 是物品名，price 是交易单价 |
 | `craft_finished`、`encounter_finished` | 本模组制作或事件完成后，action 是对应 ID |
 | `training_finished` | 修炼完成结业，`ctx.action` 是修炼名 |
@@ -1119,14 +971,14 @@ strength、physique、speed、comprehension、concentrate、charm
 
 # 用 Lua 制作周目和可获得的内容
 
-多步任务、动态对话、制作条件、限时商店、自创计略、连续对决和分支终局见剧情与成长接口。
+多段剧情、动态对话、制作条件、限时商店、自创计略、连续对决和分支终局见剧情与成长接口。
 
 本页使用完整的「松灯试炼」示例。把整个文件夹装进 `LuaMods`，在模组页启用，然后从「开始游戏」进入「选择关卡」。示例的图片和代码随包放置。松灯试炼示例
 
 ## 在游戏里走一遍
 
 1. 选择「松灯试炼」和一个已解锁难度。到角色详情后翻到「顾照林」，进入后有一段松灯开场，开局上阵「基础剑法」，背包里有一份「松芽茶」和一份修灯用的材料。
-2. 完成开场教学并休息推进到第四月。随机事件之前会出现「松林授艺」。选「接下传承」会习得「松风斩」、获得「松息功」和茶，再进入两招任选一招的奖励界面。
+2. 完成开场教学并休息推进到第四月。随机事件之前会出现「松林授艺」。选「请教武学」会习得「松风斩」、获得「松息功」和茶，再进入两招任选一招的奖励界面。
 3. 在角色的招式装配里上阵「松风斩」。到修炼窗口选择「松息功」，练满两次会结业。背包里的「松芽茶」可手动使用。
 4. 第七月解锁行动后，在工作轮盘选择「调制松露」。每次工作增加调香经验并制作松芽茶。切换到「熬制护元散」可将一份茶制成战斗用药，也能在商店购买。对决里使用可恢复气血。
 5. 第八月可在「松下试剑」里与松林守山人切磋一场。胜利后可领松脂护元散，失败后也能继续周目。
@@ -1161,7 +1013,7 @@ strength、physique、speed、comprehension、concentrate、charm
     first_turn = 4,
     last_turn = 4,
     choices = {
-        { title = "接下传承", effect = {
+        { title = "请教武学", effect = {
             move = "pine-cut",
             training = "pine-breath",
             item_id = "pine-tea",
@@ -1347,9 +1199,9 @@ encounters = {
 | `craft_finished` | 本模组的配方产物入包、技艺经验增加后。action 是配方 ID，price 是制作费 |
 | `encounter_finished` | 本模组的事件完成后。action 是事件 ID，`c.choice` 从 1 开始。对决选项还可读 `c.won` |
 | `training_session` | 每次练功扣除精力后，action 是修炼名。最后一次也会触发，结业通知沿用 training_finished |
-| `promoted` | 门派身份晋升后，action 是新身份 |
+| `promoted` | 原版宗门身份晋升后，action 是新身份 |
 
-`c.year` 和 `c.month` 分别从 1 开始，`c.turn` 是累计月份。`c.deadline` 是本局期限。`c.identity`、`c.reputation` 和 `c.next_rank` 分别是门派身份、声望和下次晋升要求的声望，最高身份的门槛为 0。`c.stage`、`c.experience`、`c.skill_slots`、`c.energy_limit`、`c.mood_limit` 可读取境界阶段、当前阶段阅历、上阵槽位数以及精力和心情上限。
+`c.year` 和 `c.month` 分别从 1 开始，`c.turn` 是累计月份。`c.deadline` 是本局期限。`c.identity`、`c.reputation` 和 `c.next_rank` 分别是原版宗门身份、声望和下次晋升要求的声望，最高身份的门槛为 0。`c.stage`、`c.experience`、`c.skill_slots`、`c.energy_limit`、`c.mood_limit` 可读取境界阶段、当前阶段阅历、上阵槽位数以及精力和心情上限。
 
 ```lua
 hooks = {
@@ -1414,168 +1266,6 @@ tactics = {
 选项优先使用自己的 `art`，省略时沿用事件的插图。没有可用插图时，普通选项用「机缘」，对决选项用「对决」。想让同一事件的选项容易区分，可以像听潮驿那样分别指定「抄写秘籍」「湖边」「返回」。
 
 在已有的 `manifest.json` 的 `assets` 列表登记文件名，把文件放在模组的 `assets` 文件夹。在招式、道具、修炼、配方、计略、事件或选项上写 `art = "asset:keeper.png"`，在对话行写 `portrait = "asset:keeper.png"`。沿用原版图名时省略前缀。每包共用八张自带图的额度，文件名仅用小写英文字母、数字、短横线、下划线和 .png 或 .jpg 后缀。角色与对决本身的 portrait、模式的 art_file 仍直接填文件名。
-
-# 任务和同行伙伴
-
-# 在目标页显示支线和同行伙伴
-
-试玩渡口寻舟时，在通常模式第四月接下委托。打开「目标」，从主线翻到「渡口寻舟」和「江小满」。第五至第七月核对地图。江小满加入后，在第六至八月夺回小船。暂别后可在名册重新邀请她。建议在第七月结束前确认她已经同行，避免错过最后一次对决。
-
-## 登记任务
-
-```lua
-return {
-    quests = {
-        { id = "errand", title = "送药", description = "把药送到山上的医馆。",
-          steps = { "在药园采药。", "带药回医馆。" }, duration = 4 }
-    },
-    hooks = {
-        journey_start = { quest = { id = "errand", action = "start" } },
-        round_start = function(c)
-            local q = c.quests.errand
-            if q and q.status == "active" and q.progress == 0 and (c.items["小还丹"] or 0) > 0 then
-                return { quest = { id = "errand", action = "advance" } }
-            end
-        end
-    }
-}
-```
-
-上面的片段演示接取和检测背包。交付时在事件选项上写 `deliver = { { item = "小还丹" } }`，效果写 `effect = { quest = { id = "errand", action = "complete" }, money = 40 }`。事件的 `when` 要检查任务仍在进行并且进度为 1。保留免费离开选项。
-
-- 每包可写 12 条 `quests`，每项有本包唯一的 `id`、最多 16 字的 `title` 和最多 96 字的 `description`。ID 长 3 至 64 个字符，以小写字母开头。
-- 数量目标用 `target`，范围为 1 至 9999，默认 1。多步剧情用 `steps`，最多 12 步，每步最多 48 字。填了步骤时默认目标值为步骤数。进度为 0 时展示第一步。
-- `deadline` 是最后一个允许完成的累计月份，`duration` 是从接取当月算起的月数。两者只能选一项，范围均为 1 至 100000。不填则长期有效。第四月接取、持续四个月的任务，第七月仍可交付，第八月过期。
-- 每次效果用一个 `quest`。操作 `start` 接取、`advance` 增加进度、`complete` 直接完成、`fail` 结束并记为失败。推进时可填 `amount`，范围 1 至 9999，默认 1。进度达到目标会自动完成。
-- 每个 ID 每周目只能接取一次。在任务未接取、已结束或已过期时继续推进会报脚本错误。先读取 `c.quests[id]`，未接取时为 nil。已接取的记录有 `started`、`deadline`、`finished`、`progress`、`target`、`status`。无期限或尚未结束时相应月份为 0。状态依次可能为 `active`、`completed`、`failed`、`expired`。
-- 目标页先显示原有主线，进行中的任务按截止月排序，之后是已结束的记录与伙伴。可点「上一项」「下一项」，电脑上也可按方向键左右翻页。任务进度、目标值和期限随存档保存。停用模组会隐藏记录，重新启用原 ID 后读档可恢复，停用期间月份照常计算。
-
-## 从任务页主动推进
-
-灯市巡夜在通常模式第四月接取。第五、六月各去一次目标页，依次查验灯架、追入后巷。玩家可以推迟行动，七月结束后任务失效。
-
-给单个任务增加 `visit` 即可在目标页显示前往按钮。下面代码放进该任务的定义表。
-
-```lua
-visit = {
-    title = "前往灯市",
-    art = "asset:watch.png",
-    story = "street",
-    when = function(c) return c.turn > c.quests.watch.started end,
-    locked = "下月开始值夜。"
-}
-```
-
-- `title` 最多 6 字。`art` 选填，可以引用登记的图片或内置事件图。`story` 必须指向本包 `trigger = "manual"` 的剧情。要分多次去，给剧情写 `once = false`，否则整个周目只能前往一次。
-- 条件 `when` 可省略。配置时须返回明确的布尔值，并提供 32 字以内的 `locked` 提示。此处 `c.action` 是任务 ID。查看时与点击时都会核对条件。
-- 一次访问直接打开该剧情的对白或选项。同一手动剧情每月最多结算一次，选择暂时离开也算一次。进度与奖励由剧情选项或对决结果发放。完成、失败或过期后按钮关闭，玩家仍能查阅记录。
-
-## 登记伙伴
-
-```lua
-return {
-    companions = {
-        { id = "yan", name = "燕七", portrait = "湖边", description = "常在渡口行医。",
-          min_bond = 20, assist = "回春", every = 2, heal = 8, mana = 5 }
-    },
-    hooks = {
-        journey_start = { companion = { id = "yan", action = "recruit", bond = 20, deploy = true } },
-        companion_assisted = function(c)
-            if c.action == "yan" and c.companions.yan.assists == 1 then
-                return { companion = { id = "yan", action = "bond", bond = 5 } }
-            end
-        end
-    }
-}
-```
-
-每个模组可定义八名伙伴。填写 `id`、`name`、`description`、`portrait` 和 `assist`。姓名与助战招式名各最多 10 字，描述最多 72 字。图可用内置卡图名或已登记的 `asset:文件名.png`。
-
-| 字段 | 含义 |
-| --- | --- |
-| `min_bond` | 同行所需好感，0 至 100，默认 0 |
-| `every` | 每完成多少次己方行动助战一次，1 至 20，默认 3 |
-| `power` | 按主角与当前敌人的基础伤害计算倍率，0 至 150% |
-| `heal`、`mana` | 按主角气血、内力上限回复，分别为 0 至 20%、0 至 25% |
-| `armor` | 按气血上限增加护盾，0 至 20% |
-
-至少填写一种非零助战效果。同行者在主角行动结束时支援，不占招式槽。主角或对手已倒下以及进入死斗时不出手。全局同一时间只能有一名伙伴同行，更换同行者会保留原伙伴的招募和好感。
-
-- 用 `effect.companion` 改变关系。初识用 `meet`，招募用 `recruit`，可直接招募。招募时填 `deploy = true` 会同时设为同行者。用 `deploy` 操作邀请已招募的伙伴，`rest` 暂别，`dismiss` 解除招募但保留关系记录。
-- `bond` 字段是好感变化量，范围 −100 至 100，结算后限制在 0 至 100。只改好感时用 `action = "bond"` 并填非零变化量。好感降到门槛以下会自动暂别。
-- `c.companions[id]` 未结识时为 nil，否则可读初识月 `met`、好感 `bond`、已招募 `recruited`、正在同行 `active` 和本周目累计助战次数 `assists`。只有伙伴所属的模组收到 `companion_assisted`，此时次数已增加，`c.action` 是伙伴 ID，`c.battle` 可查看出手后的战况。
-
-同一周目最多保存 256 条任务和 128 名伙伴。不同包的同名 ID 分开存储。写跨月剧情时把操作放在真正推进剧情的分支里，避免在无条件的每月回调里重复接取。
-
-# 独立门派与传承
-
-# 独立门派与传承
-
-照江门演示了一条完整路线。在通常模式第四至六月遇到「江边灯火」时拜师。下月打开「目标」翻到照江门，申请成为内门弟子。再过一月，到旧渡口取谱，回到门派页申请执剑人，领取照江一剑。拒绝拜师后该周目不会再次招募。
-
-模组门派与原版宗门可以共存。原版师门、传武堂、原版晋升通知继续读取原版身份。自建门派的身份、声望和传承由各模组分别保存。另一个模组也可以使用同一段门派 ID。
-
-## 定义门派
-
-```lua
-return {
-    sects = {
-        {
-            id = "cloud", name = "云山派", art = "湖边",
-            description = "每月上山送信，积攒声望后可申请入内门。",
-            ranks = {
-                { name = "信使" },
-                { name = "内门", reputation = 20, reward = { money = 50 } }
-            }
-        }
-    },
-    hooks = {
-        journey_start = { sect = { id = "cloud", action = "join" } },
-        round_start = function(c)
-            local s = c.sects.cloud
-            if s and s.member and s.rank == 1 then
-                return { sect = { id = "cloud", action = "contribute", reputation = 10 } }
-            end
-        end
-    }
-}
-```
-
-每个模组最多定义四个门派。每个门派需提供唯一的 `id` 和 `name`，名称不超过 12 字，`description` 不超过 64 字。`art` 可用内置事件图片名或清单中登记的 `asset:文件名.png`。未填时使用默认图。
-
-每派按 `ranks` 顺序设置 2 至 8 个不同的身份。入门身份只写 `name`，每个身份名最多 10 字。之后每一阶可添加以下条件和奖励。
-
-| 字段 | 用途 |
-| --- | --- |
-| `reputation` | 门派声望门槛，0 至 100000，不低于前一阶。晋升不扣声望 |
-| `level` | 主角当前等级门槛，0 至 1000 |
-| `requires`、`hint` | 所有本包标记都要等于要求的数值。未设置的标记按 0 处理。配置条件时须填写 40 字以内的提示，写清玩家要做的事 |
-| `reward` | 普通效果表或返回效果的函数。回调读到晋升前的状态，`c.action` 是门派 ID。可以发招式、物品、任务或设置标记，不能再执行门派操作 |
-
-## 入门、积累声望与晋升
-
-| 效果 | 行为 |
-| --- | --- |
-| `sect = { id = "cloud", action = "join" }` | 首次加入后出现在目标页。已在门内时不要重复加入 |
-| `sect = { id = "cloud", action = "contribute", reputation = 10 }` | 增减声望，单次 -10000 至 10000，不能为 0。总量限定在 0 至 100000 |
-| `sect = { id = "cloud", action = "promote" }` | 满足所有条件后升一阶。该效果表只能写 `sect`，其他奖励放到对应阶的 `reward` 中 |
-| `sect = { id = "cloud", action = "leave" }` | 离开后保留身份和声望，重新加入从原进度继续 |
-
-默认可在目标页直接申请晋升。若剧情需要安排比武考核，在门派上写 `scripted = true`，在获胜回调里先判断 `c.sects.cloud.can_promote` 再发晋升效果。该模式在目标页仅显示要求。除加入外的操作都要求角色已在门内。对无效状态执行操作会报告脚本错误。
-
-多个门派填写相同的非空 `group` 时，加入其中一个会自动离开本模组同组的其他门派。组名沿用模组 ID 格式。没有组名的门派可同时加入。一份存档最多记录 128 个自建门派，离开记录也计算在内。更新脚本时保留原门派 ID 和身份顺序，新增身份放在末尾。
-
-## 查询进度
-
-`c.sects.cloud` 在首次加入前为 `nil`。离开后记录仍在，需检查 `member`。
-
-| 字段 | 说明 |
-| --- | --- |
-| `member`、`joined` | 是否在门内、首次加入的累计月份 |
-| `rank`、`identity` | 从 1 起算的身份序号、当前身份名称 |
-| `reputation`、`next_rank` | 当前声望、下一阶要求的声望。最高阶的门槛返回 0 |
-| `promoted` | 最近晋升月份，尚未晋升时为 0 |
-| `can_promote` | 在门内、有下一阶且所有条件满足。仅剧情晋升的门派也可用这个值判断 |
 
 # 战斗状态与敌人策略
 
@@ -1664,7 +1354,7 @@ battle_hooks = {
 | `hit`、`miss` | 主角的一次攻击命中或落空 |
 | `hurt`、`dodge` | 敌人的一次攻击命中主角或被主角闪避 |
 
-`c.action` 为回调名。战斗数据在 `c.battle` 中，`turn` 和 `enemy_turn` 是双方各自的行动轮次，`armor`、`enemy_armor` 是护盾。命中和闪避按攻击判定，持续伤害与伙伴的直接伤害不重复产生出招和命中回调。只在实际损失气血时响应可加 `b.health_loss > 0`。出招和攻击可读 `skill`，没有招式名时为空字符串。攻击还可读暴击 `critical` 和影子追加 `shadow`。
+`c.action` 为回调名。战斗数据在 `c.battle` 中，`turn` 和 `enemy_turn` 是双方各自的行动轮次，`armor`、`enemy_armor` 是护盾。命中和闪避按攻击判定，持续伤害不重复产生出招和命中回调。只在实际损失气血时响应可加 `b.health_loss > 0`。出招和攻击可读 `skill`，没有招式名时为空字符串。攻击还可读暴击 `critical` 和影子追加 `shadow`。
 
 - `b.statuses.chill` 和 `b.enemy_statuses.chill` 分别查主角和敌人身上本包的状态。不存在时为 nil，存在时含 `stacks` 和 `turns`。命中回调能读到招式刚附加的状态。
 - `b.memory` 是按包隔离的战斗标记。每场最多 24 项，每次至多改八项，整数 −1000 到 1000，填 0 清除。援军接战时保留，新战斗清空。通用 `hooks.battle_finished` 以及独立对决的胜负函数都能读取它，适合结算隐藏奖励。
@@ -1767,95 +1457,11 @@ return {
 | `choices` | 2 至 8 个不同的选项名称，每个最多 10 字 |
 | `default` | 从 1 开始的选项序号，省略时用第一项 |
 
-回调内从 `c.settings` 读取本包选择的序号。例如选择「五十铜钱」时，`c.settings.gift` 等于 3。每个模组只能读取自己的设置。回调可以用它改变任务分支、战斗策略和奖励。写入这张 Lua 表不会替玩家保存选项。
+回调内从 `c.settings` 读取本包选择的序号。例如选择「五十铜钱」时，`c.settings.gift` 等于 3。每个模组只能读取自己的设置。回调可以用它改变剧情分支、战斗策略和奖励。写入这张 Lua 表不会替玩家保存选项。
 
 # 可直接改写的整包脚本
 
 每个示例都是独立的 main.lua。使用 asset:、图集或音效时必须同时拿到对应 ZIP 的素材和清单。没有素材就去除可选引用，必填项改用已知内置资源。
-
-## HerbalEscort · 护送药童
-
-```json
-
-{
-  "apiVersion": 1,
-  "id": "guide.herbalescort",
-  "title": "护送药童",
-  "version": "1.0.0",
-  "author": "工坊教学示例",
-  "description": "通常模式第四月接下护送药童的委托，从次月起在目标页主动拜访两次。完成后获得五十钱，药童立即同行。"
-}
-
-```
-
-```lua
-
-return {
-    quests = {
-        {
-            id = "escort", title = "护送药童", deadline = 7,
-            description = "护送药童前往医馆。接下委托次月起，每月可主动拜访一次，最迟第七月结束前完成。",
-            steps = { "拜访药童，确认山路。", "再次拜访药童，送他抵达医馆。" },
-            visit = {
-                title = "拜访药童", story = "visit-boy",
-                when = function(c)
-                    local q = c.quests.escort
-                    return q ~= nil and q.status == "active" and c.turn > q.started
-                end,
-                locked = "接下委托的下个月开始拜访。"
-            }
-        }
-    },
-    companions = {
-        {
-            id = "medicine-boy", name = "药童", portrait = "湖边",
-            description = "熟悉山路与药草，同行时会为你调息疗伤。",
-            assist = "回春", min_bond = 0, every = 2, heal = 5
-        }
-    },
-    encounters = {
-        {
-            id = "offer", title = "山路上的药童", trigger = "scheduled",
-            mode = "normal", first_turn = 4, last_turn = 4,
-            description = "药童抱着药篓站在岔路口，求你护送他去山上的医馆。",
-            choices = {
-                { title = "接下委托", effect = { quest = { id = "escort", action = "start" }, message = "下月起可在目标页拜访药童。" } },
-                { title = "另有要事" }
-            }
-        },
-        {
-            id = "visit-boy", title = "再访药童", trigger = "manual", once = false,
-            description = "药童等在路边，药篓上的绳结已经重新系好。",
-            choices = {
-                {
-                    title = "确认山路",
-                    when = function(c)
-                        local q = c.quests.escort
-                        return q ~= nil and q.status == "active" and q.progress == 0
-                    end,
-                    locked = "已经确认过山路",
-                    effect = { quest = { id = "escort", action = "advance" }, message = "山路已确认，下月再来护送。" }
-                },
-                {
-                    title = "护送至医馆",
-                    when = function(c)
-                        local q = c.quests.escort
-                        return q ~= nil and q.status == "active" and q.progress == 1
-                    end,
-                    locked = "先确认山路",
-                    effect = {
-                        quest = { id = "escort", action = "complete" }, money = 50,
-                        companion = { id = "medicine-boy", action = "recruit", deploy = true },
-                        message = "医馆付给你五十钱。药童收好药篓，决定与你同行。"
-                    }
-                },
-                { title = "暂且离开", description = "本月拜访机会将用完。" }
-            }
-        }
-    }
-}
-
-```
 
 ## SpiritPill · 灵芝丸
 
@@ -2451,4 +2057,4 @@ return {
 
 # 交付前再核对
 
-以玩家的需求为准，示例只作语法参考。逐条列出需求和实际触发方式，特别检查未接任务、拒绝、过期、重复、旧存档等路径。返回可直接保存的完整文件与游戏内测试步骤。
+以玩家的需求为准，示例只作语法参考。逐条列出需求和实际触发方式，特别检查拒绝、错过月份、重复领奖、旧存档等路径。返回可直接保存的完整文件与游戏内测试步骤。
