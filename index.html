@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创意工坊 · 小小侠客模拟器2</title>
+<link rel="icon" href="media/skill.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="samples.js"></script>
+<script defer src="content.js"></script>
+<script defer src="combat.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#home" class="brand"><img src="media/logo.webp" alt="小小侠客模拟器2"></a>
+<nav id="nav"><a href="#ai">AI 辅助</a><a href="#topics">制作教程</a><a href="#examples">示例下载</a><a href="#api">接口手册</a><a href="#ids">资源 ID</a><a href="#support">常见问题</a></nav>
+<button type="button" class="find" aria-label="搜索文档"><svg><use href="#search"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<button type="button" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+<main id="page"><section class="wrap topics"><h1>创意工坊指南</h1><p>正在打开教程。若此处一直未更新，请完整解压网站后重试，或直接下载以下资料。</p><div class="buttons"><a class="btn primary" href="MODDING.md" download>模组开发文档</a><a class="btn" href="downloads/FirstOar.zip" download>起步示例</a><a class="btn" href="README.md">安装说明</a></div></section></main>
+<footer><div class="wrap"><span>小小侠客模拟器2　·　创意工坊</span><div><a href="#publish">分享与更新</a><a href="#support">安装与排错</a><button id="up">回到顶部 ↑</button></div></div></footer>
+<dialog id="finder" aria-label="搜索文档"><form method="dialog"><svg><use href="#search"/></svg><input id="query" aria-label="搜索关键词" placeholder="搜功能、字段、名称或报错…" autocomplete="off"><button aria-label="关闭">×</button></form><div id="results"></div></dialog>
+<noscript>请在浏览器启用 JavaScript 以查看本地教程。</noscript>
+</body></html>
