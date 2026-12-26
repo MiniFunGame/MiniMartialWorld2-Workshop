@@ -70,25 +70,6 @@
       "art",
       "frame"
     ],
-    "companions": [
-      "id",
-      "name",
-      "description",
-      "portrait",
-      "assist",
-      "min_bond",
-      "every",
-      "power",
-      "heal",
-      "mana",
-      "armor"
-    ],
-    "effect.companion": [
-      "id",
-      "action",
-      "bond",
-      "deploy"
-    ],
     "duels": [
       "id",
       "name",
@@ -246,13 +227,10 @@
       "finales",
       "duels",
       "tactics",
-      "quests",
-      "companions",
       "statuses",
       "battle_hooks",
       "resources",
       "animations",
-      "sects",
       "settings"
     ],
     "encounters": [
@@ -372,57 +350,7 @@
       "skill_slots",
       "extra_event",
       "upgrade_events",
-      "story",
-      "quest",
-      "companion",
-      "sect"
-    ],
-    "quests": [
-      "id",
-      "title",
-      "description",
-      "target",
-      "steps",
-      "deadline",
-      "duration",
-      "visit"
-    ],
-    "quests.visit": [
-      "title",
-      "story",
-      "art",
-      "when",
-      "locked"
-    ],
-    "effect.quest": [
-      "id",
-      "action",
-      "amount"
-    ],
-    "sects": [
-      "id",
-      "name",
-      "description",
-      "art",
-      "group",
-      "scripted",
-      "ranks"
-    ],
-    "sects.ranks": [
-      "name",
-      "reputation",
-      "level",
-      "requires",
-      "hint",
-      "reward"
-    ],
-    "sects.ranks 首个身份": [
-      "name"
-    ],
-    "effect.sect": [
-      "id",
-      "action",
-      "reputation"
+      "story"
     ],
     "settings": [
       "id",
@@ -445,8 +373,7 @@
       "item_sold",
       "craft_finished",
       "encounter_finished",
-      "promoted",
-      "companion_assisted"
+      "promoted"
     ],
     "battle_hooks": [
       "start",
@@ -479,12 +406,9 @@
     ]
   },
   "caps": {
-    "sects": 4,
     "statuses": 8,
     "resources": 8,
     "animations": 8,
-    "companions": 8,
-    "quests": 12,
     "tactics": 8,
     "modes": 4,
     "moves": 8,
@@ -571,25 +495,6 @@
       "art": "文本 ≤70",
       "frame": "jade、violet、azure、amber 之一，留空按位置分色",
       "effect": "必填战斗结果表，不可再放 choices"
-    },
-    "companions": {
-      "name": "必填文本 ≤10",
-      "description": "必填文本 ≤72",
-      "portrait": "必填文本 ≤96",
-      "assist": "必填文本 ≤10",
-      "min_bond": "整数 0–100，省略时 0",
-      "every": "整数 1–20，省略时 3",
-      "power": "整数 0–150，省略时 0",
-      "heal": "整数 0–20，省略时 0",
-      "mana": "整数 0–25，省略时 0",
-      "armor": "整数 0–20，省略时 0",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
-    },
-    "effect.companion": {
-      "action": "meet、bond、recruit、dismiss、deploy、rest 之一",
-      "bond": "整数 -100–100，省略时 0",
-      "deploy": "布尔值，省略时 false",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
     },
     "duels": {
       "intro": "文本 ≤240",
@@ -748,13 +653,10 @@
       "finales": "原版终局改写 · 条目数组，最多 3 项",
       "duels": "独立对决 · 条目数组，最多 4 项",
       "tactics": "计略 · 条目数组，最多 8 项",
-      "quests": "任务与目标页 · 条目数组，最多 12 项",
-      "companions": "同行伙伴 · 条目数组，最多 8 项",
       "statuses": "战斗状态 · 条目数组，最多 8 项",
       "battle_hooks": "全局战斗回调 · 事件名到效果的映射表",
       "resources": "战斗资源 · 条目数组，最多 8 项",
       "animations": "战斗图集 · 条目数组，最多 8 项",
-      "sects": "自建门派 · 条目数组，最多 4 项",
       "settings": "脚本预设 · 条目数组，最多 8 项"
     },
     "encounters": {
@@ -874,57 +776,7 @@
       "skill_choices": "原版武学名数组，选中加入修炼计划，与 move_choices 合计最多 4 项",
       "move_choices": "本包招式 ID 数组，选中加入修炼计划，与 skill_choices 合计最多 4 项",
       "items": "最多 4 种道具的数组，不可和 item、item_id 混用",
-      "attributes": "六维增量表，每项为整数 0–5",
-      "quest": "任务操作表，见 effect.quest",
-      "companion": "伙伴操作表，见 effect.companion",
-      "sect": "门派操作表，见 effect.sect"
-    },
-    "quests": {
-      "deadline": "整数 1–100000，不需要时省略该字段",
-      "duration": "整数 1–100000，不需要时省略该字段",
-      "title": "必填文本 ≤16",
-      "description": "必填文本 ≤96",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
-      "target": "整数 1–9999，有 steps 时必须等于步骤数，省略时按步骤数或 1",
-      "steps": "最多 12 步，每步最多 48 字",
-      "visit": "目标页前往按钮，见 quests.visit"
-    },
-    "quests.visit": {
-      "story": "必填文本 ≤64",
-      "title": "必填文本 ≤6",
-      "art": "文本 ≤96",
-      "when": "函数，必须返回 true 或 false",
-      "locked": "设置 when 时必填，最多 32 字，无 when 时不可填"
-    },
-    "effect.quest": {
-      "action": "start、advance、complete、fail 之一",
-      "amount": "整数 1–9999，省略时 1",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
-    },
-    "sects": {
-      "group": "文本 ≤64",
-      "name": "必填文本 ≤12",
-      "description": "必填文本 ≤64",
-      "art": "文本 ≤96",
-      "scripted": "布尔值，省略时 false",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线",
-      "ranks": "身份数组 2–8 项，首项只写 name"
-    },
-    "sects.ranks": {
-      "name": "必填文本 ≤10",
-      "reputation": "整数 0–100000，省略时 0",
-      "level": "整数 0–1000，省略时 0",
-      "requires": "标记条件表，要求指定标记全部相等",
-      "reward": "周目效果表或返回该表的函数",
-      "hint": "设置 requires 时提供提示，最多 40 字"
-    },
-    "sects.ranks 首个身份": {
-      "name": "必填文本 ≤10"
-    },
-    "effect.sect": {
-      "action": "join、leave、contribute、promote 之一",
-      "reputation": "整数 -10000–10000，省略时 0",
-      "id": "必填标识，3–64 字符，小写字母开头，后续可用小写字母、数字、点、短横线和下划线"
+      "attributes": "六维增量表，每项为整数 0–5"
     },
     "settings": {
       "name": "必填文本 ≤12",
@@ -947,8 +799,7 @@
       "item_sold": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
       "craft_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
       "encounter_finished": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
-      "promoted": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数",
-      "companion_assisted": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数"
+      "promoted": "周目效果表，或接收 c 并返回周目效果表或 nil 的函数"
     },
     "battle_hooks": {
       "start": "战斗结果表，或接收 c 并返回战斗结果表或 nil 的函数",
